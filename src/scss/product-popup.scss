@@ -1,0 +1,223 @@
+@use "base/mixins" as *;
+
+.product-popup {
+  transition: none;
+
+  .popup__wrapper {
+    justify-content: center;
+    padding: toRem(56) toRem(16) toRem(24);
+  }
+
+  .popup__content {
+    max-width: toRem(360);
+    min-height: 0;
+    padding: toRem(16);
+    border-radius: toRem(12);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    box-shadow: 0 toRem(4) toRem(20) rgba(0, 0, 0, 0.18);
+    font-size: toRem(14);
+    line-height: 1.4;
+    opacity: 0;
+    translate: 0 toRem(12);
+
+    .loaded & {
+      transition: opacity 0.3s ease, translate 0.3s ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
+  &--favorite .popup__content {
+    max-width: toRem(708);
+  }
+
+  &.popup_show .popup__content {
+    opacity: 1;
+    translate: none;
+  }
+
+  &._close .popup__content {
+    opacity: 0;
+    translate: 0 toRem(-12);
+  }
+
+  &__close {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    width: toRem(44);
+    height: toRem(44);
+    color: var(--text-light-color);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: toRem(20);
+      height: toRem(2);
+      border-radius: toRem(2);
+      background-color: currentColor;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+  }
+
+  &__title {
+    color: var(--text-contrast-color);
+    font-size: toRem(16);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  &__summary {
+    margin-top: toRem(12);
+    text-align: center;
+  }
+
+  &__product {
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(16);
+    margin-top: toRem(16);
+    padding-top: toRem(16);
+    border-top: toRem(1) solid var(--line-dark-color);
+  }
+
+  &__image {
+    flex: 0 0 toRem(44);
+
+    &:empty {
+      display: none;
+    }
+
+    img {
+      width: 100%;
+      height: toRem(98);
+      object-fit: contain;
+    }
+  }
+
+  &__info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__name {
+    font-weight: 600;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: toRem(28);
+    color: var(--brand-color);
+    text-decoration: underline;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__items {
+    max-height: toRem(112);
+    overflow: auto;
+    padding: toRem(8) toRem(12);
+    border-radius: toRem(8);
+    background-color: var(--surface-alt-color);
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    li + li {
+      margin-top: toRem(4);
+    }
+  }
+
+  &__quantity {
+    display: inline-flex;
+    align-items: center;
+    margin: toRem(8) 0 toRem(4);
+    border: toRem(1) solid var(--line-dark-color);
+    border-radius: toRem(6);
+
+    button,
+    output {
+      display: grid;
+      place-items: center;
+      min-width: toRem(32);
+      min-height: toRem(32);
+    }
+
+    button {
+      color: var(--brand-color);
+      font-size: toRem(18);
+
+      &:disabled {
+        color: var(--text-muted-color);
+        cursor: default;
+      }
+    }
+
+    output {
+      padding-inline: toRem(4);
+      border-inline: toRem(1) solid var(--line-dark-color);
+    }
+  }
+
+  &__price {
+    color: var(--text-price-color);
+    font-weight: 700;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: toRem(8);
+    margin-top: toRem(16);
+    padding-top: toRem(16);
+    border-top: toRem(1) solid var(--line-dark-color);
+  }
+
+  &__button {
+    flex: 1 1 auto;
+    min-height: toRem(44);
+    padding: toRem(8);
+    border: toRem(1) solid var(--brand-color);
+    border-radius: toRem(8);
+    color: var(--brand-color);
+    font-weight: 600;
+
+    @media (any-hover: hover) {
+      &:hover { background-color: var(--brand-light-color); }
+    }
+
+    &--primary {
+      background-color: var(--brand-color);
+      color: var(--text-light-color);
+
+      @media (any-hover: hover) {
+        &:hover { background-color: var(--brand-hover-color); }
+      }
+    }
+  }
+
+  &__notice:not(:empty) {
+    margin-top: toRem(8);
+  }
+
+  :is(button, summary):focus-visible {
+    outline: toRem(2) solid currentColor;
+    outline-offset: toRem(2);
+  }
+
+  &__button--primary:focus-visible {
+    outline-color: var(--brand-color);
+  }
+}

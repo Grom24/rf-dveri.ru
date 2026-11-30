@@ -4,7 +4,7 @@
 	<body>
 		<div class="wrapper">
       <include src="src/html/_header.html"></include>
-			<main class="page page--home">
+			<main class="page page--home" data-product-preview>
         <section class="hero">
           <div class="hero__container">
             <div class="hero__slider splide" aria-label="Акции и распродажи">
@@ -83,8 +83,8 @@
                     <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-02.jpg", "name": "Флагман М 2 (Бетон графит/Зеркало 1001 Maxi)", "price": "117 490", "href": "#", "oldPrice": "", "chip": "Хит", "chipClass": "product-card__chip--hit", "stock": "В наличии"}'></include></li>
                     <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-03.jpg", "name": "Флагман Домино Light 2125 (Бетон черный/Капучино велюр)", "price": "112 670", "href": "#", "oldPrice": "", "chip": "", "chipClass": "", "stock": "В наличии"}'></include></li>
                     <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-04.jpg", "name": "Флагман М 2 (Бетон графит/Зеркало 1002 Infinity)", "price": "117 490", "href": "#", "oldPrice": "129 900", "chip": "−10 %", "chipClass": "", "stock": "В наличии"}'></include></li>
-                    <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-05.jpg", "name": "Флагман (Дуб янтарный)", "price": "530 500", "href": "#", "oldPrice": "", "chip": "", "chipClass": "", "stock": "Под заказ, 10 дней"}'></include></li>
-                    <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-06.jpg", "name": "Флагман (Каштан)", "price": "530 500", "href": "#", "oldPrice": "", "chip": "", "chipClass": "", "stock": "Под заказ, 10 дней"}'></include></li>
+                    <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-05.jpg", "name": "Флагман (Дуб янтарный)", "price": "530 500", "href": "#", "oldPrice": "", "chip": "", "chipClass": "", "stock": "Под заказ, 10 дней", "onOrder": true}'></include></li>
+                    <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-06.jpg", "name": "Флагман (Каштан)", "price": "530 500", "href": "#", "oldPrice": "", "chip": "", "chipClass": "", "stock": "Под заказ, 10 дней", "onOrder": true}'></include></li>
                   </ul>
                 </div>
               </div>
@@ -579,6 +579,7 @@
       <include src="src/html/_mobile-nav.html"></include>
 		</div>
     <include src="src/html/_contact-popup.html"></include>
+    <include src="src/html/_product-popups.html"></include>
     <include src="src/html/_js.html"></include>
 	</body>
 </html>

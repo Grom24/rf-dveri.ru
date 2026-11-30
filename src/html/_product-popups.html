@@ -1,0 +1,55 @@
+<div id="cart-added" class="popup product-popup" aria-hidden="true" data-nohash data-popup-lock-delay="0">
+  <div class="popup__wrapper">
+    <div class="popup__content" role="dialog" aria-modal="true" aria-labelledby="cart-added-title">
+      <button type="button" class="product-popup__close" data-close aria-label="Закрыть"></button>
+      <div class="popup__body">
+        <h2 id="cart-added-title" class="product-popup__title">Товар добавлен в корзину</h2>
+        <div class="product-popup__summary">
+          <p data-cart-count role="status"></p>
+          <details class="product-popup__selection">
+            <summary class="product-popup__link" tabindex="0">Посмотреть</summary>
+            <ul class="product-popup__items" data-product-items></ul>
+          </details>
+        </div>
+        <div class="product-popup__product">
+          <div class="product-popup__image" data-product-image></div>
+          <div class="product-popup__info">
+            <p class="product-popup__name" data-product-name></p>
+            <div class="product-popup__quantity" role="group" aria-label="Количество товара">
+              <button type="button" data-cart-quantity="-1" aria-label="Уменьшить количество">−</button>
+              <output data-cart-amount aria-label="Количество"></output>
+              <button type="button" data-cart-quantity="1" aria-label="Увеличить количество">+</button>
+            </div>
+            <p class="product-popup__price" data-cart-price></p>
+          </div>
+        </div>
+        <div class="product-popup__actions">
+          <button type="button" class="product-popup__button" data-close>Продолжить</button>
+          <button type="button" class="product-popup__button product-popup__button--primary" data-preview-checkout>Оформить</button>
+        </div>
+        <p class="product-popup__notice" data-preview-checkout-notice role="status"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="favorite-added" class="popup product-popup product-popup--favorite" aria-hidden="true" data-nohash data-popup-lock-delay="0">
+  <div class="popup__wrapper">
+    <div class="popup__content" role="dialog" aria-modal="true" aria-labelledby="favorite-added-title">
+      <button type="button" class="product-popup__close" data-close aria-label="Закрыть"></button>
+      <div class="popup__body">
+        <h2 id="favorite-added-title" class="product-popup__title">Товар добавлен в избранное</h2>
+        <div class="product-popup__product">
+          <div class="product-popup__image" data-product-image></div>
+          <div class="product-popup__info">
+            <p class="product-popup__name" data-product-name></p>
+            <details class="product-popup__selection">
+              <summary class="product-popup__link" tabindex="0">Перейти в избранное</summary>
+              <ul class="product-popup__items" data-product-items></ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

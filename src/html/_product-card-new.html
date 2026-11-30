@@ -15,7 +15,7 @@
         <s class="product-card__old-price">{{ oldPrice }}&nbsp;₽</s>
       </if>
     </div>
-    <p class="product-card__stock">{{ stock }}</p>
+    <p class="product-card__stock{{ typeof onOrder !== 'undefined' && onOrder ? ' product-card__stock--on-order' : '' }}">{{ stock }}</p>
     <div class="product-card__actions">
       <button class="product-card__cart" type="button">В корзину</button>
     </div>

@@ -237,7 +237,7 @@ class Popup {
           document.documentElement.classList.add(this.options.classes.bodyActive);
   
           if (!this._reopen) {
-            !this.bodyLock ? bodyLock() : null;
+            !this.bodyLock ? bodyLock(this._lockDelay(this.targetOpen.element)) : null;
           }
           else this._reopen = false;
   
@@ -304,7 +304,7 @@ class Popup {
         this.previousOpen.element.setAttribute('aria-hidden', 'true');
         if (!this._reopen) {
           document.documentElement.classList.remove(this.options.classes.bodyActive);
-          !this.bodyLock ? bodyUnlock() : null;
+          !this.bodyLock ? bodyUnlock(this._lockDelay(this.previousOpen.element)) : null;
           this.isOpen = false;
         }
         // Очистка адресной строки
@@ -331,6 +331,10 @@ class Popup {
         resolve(`Закрыл попап`)
       }, 300);
     })
+	}
+	_lockDelay(element) {
+		const delay = element.dataset.popupLockDelay;
+		return delay === undefined ? undefined : Number(delay);
 	}
 	// Получение хеша
 	_getHash() {

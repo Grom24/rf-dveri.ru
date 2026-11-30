@@ -741,13 +741,17 @@ $bpDesktop: mixins.toEm(variables.$mobile + 0.02);
     font-size: mixins.toRem(12);
     line-height: mixins.toRem(16);
 
+    &--on-order {
+      color: var(--offer-color);
+    }
+
     &::before {
       content: "";
       flex-shrink: 0;
       width: mixins.toRem(6);
       height: mixins.toRem(6);
       border-radius: 50%;
-      background: url("../img/home/stock-dot.svg") center / contain no-repeat;
+      background-color: currentColor;
     }
   }
 
