@@ -53,6 +53,13 @@ function renderSelection(popup, items) {
   popup.querySelector('[data-product-items]').replaceChildren(...rows);
 }
 
+function updateBadgeCount(badges, count) {
+  badges.forEach((badge) => {
+    badge.textContent = count || '';
+    badge.hidden = count === 0;
+  });
+}
+
 // Локальная демонстрация. На сайте окна открываются после ответа магазина.
 function initProductPreview() {
   const page = document.querySelector('[data-product-preview]');
@@ -62,6 +69,8 @@ function initProductPreview() {
 
   const cart = new Map();
   const favorites = new Map();
+  const cartBadges = document.querySelectorAll('[data-product-count="cart"]');
+  const favoriteBadges = document.querySelectorAll('[data-product-count="favorites"]');
   const currency = new Intl.NumberFormat('ru-RU', {style: 'currency', currency: 'RUB', minimumFractionDigits: 0});
   const plural = new Intl.PluralRules('ru-RU');
   const itemLabels = {one: 'товар', few: 'товара', many: 'товаров', other: 'товара'};
@@ -72,6 +81,7 @@ function initProductPreview() {
   function updateCart() {
     const {amount, price} = activeCartItem;
     const total = Array.from(cart.values()).reduce((sum, item) => sum + item.amount, 0);
+    updateBadgeCount(cartBadges, total);
     cartPopup.querySelector('[data-cart-count]').textContent = `Всего в вашей корзине ${total} ${itemLabels[plural.select(total)]}`;
     cartPopup.querySelector('[data-cart-amount]').textContent = amount;
     cartPopup.querySelector('[data-cart-price]').textContent = currency.format(price * amount);
@@ -104,6 +114,7 @@ function initProductPreview() {
         renderSelection(favoritePopup, favorites.values());
         button.dataset.popup = '#favorite-added';
       }
+      updateBadgeCount(favoriteBadges, favorites.size);
       return;
     }
 

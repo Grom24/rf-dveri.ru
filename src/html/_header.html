@@ -100,17 +100,23 @@
         </li>
         <li class="header__actions-item header__actions-item--favorite">
           <a href="#" class="header__action">
-            <picture>
-              <source media="(max-width: 1199.98px)" srcset="/img/header/favorite-m.svg">
-              <img class="header__action-icon" src="/img/header/favorite-2026.svg" alt="" width="24" height="24">
-            </picture>
             <span class="header__action-label">Избранное</span>
+            <span class="action-icon">
+              <picture>
+                <source media="(max-width: 1199.98px)" srcset="/img/header/favorite-m.svg">
+                <img class="header__action-icon" src="/img/header/favorite-2026.svg" alt="" width="24" height="24">
+              </picture>
+              <span class="action-icon__count" data-product-count="favorites" hidden></span>
+            </span>
           </a>
         </li>
         <li class="header__actions-item header__actions-item--cart">
           <a href="#" class="header__action">
-            <img class="header__action-icon" src="/img/header/cart-2026.svg" alt="" width="24" height="24">
             <span class="header__action-label">Корзина</span>
+            <span class="action-icon">
+              <img class="header__action-icon" src="/img/header/cart-2026.svg" alt="" width="24" height="24">
+              <span class="action-icon__count" data-product-count="cart" hidden></span>
+            </span>
           </a>
         </li>
       </ul>

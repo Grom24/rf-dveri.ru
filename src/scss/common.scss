@@ -15,6 +15,32 @@ img {
   display: none !important;
 }
 
+.action-icon {
+  position: relative;
+  order: -1;
+  flex-shrink: 0;
+
+  &__count {
+    position: absolute;
+    inset-block-start: calc(50% - #{mixins.toRem(16)});
+    inset-inline-end: calc(50% - #{mixins.toRem(22)});
+    display: grid;
+    place-items: center;
+    min-width: mixins.toRem(18);
+    min-height: mixins.toRem(18);
+    padding-inline: mixins.toRem(3);
+    border: mixins.toRem(1) solid var(--surface-color);
+    border-radius: mixins.toRem(999);
+    background-color: var(--offer-color);
+    color: var(--text-light-color);
+    font-size: mixins.toRem(10);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
 ._content {
   color: var(--text-color);
   font-size: mixins.toRem(16);
