@@ -99,6 +99,7 @@ mhzFunctions.showMore();
 Сниппет (HTML): pl, pop
 */
 import './libs/popup.js'
+import './files/shop-popup.js'
 
 /*
 Модуль анимации (параллакс) объектов во время движения мыши
@@ -260,7 +261,7 @@ import "./files/script.js";
 import "./files/header.js";
 /* Подсказки поиска в шапке */
 import "./files/search-hints.js";
-/* Карточки товаров: смена фото наведением, «В избранное» */
+/* Карточки товаров: смена фото наведением */
 import "./files/product-card.js";
 /* Карта магазинов (Яндекс Карты API v3) */
 import "./files/shops-map.js";
