@@ -78,13 +78,15 @@ const galleries = document.querySelectorAll('[data-gallery]');
 if (galleries.length) {
 	let galleyItems = [];
 	galleries.forEach(gallery => {
+		const hasMarkedItems = gallery.querySelector('[data-gallery-item]');
+		if (gallery.dataset.gallery === 'items' && !hasMarkedItems) return;
 		prepareRutubeItems(gallery);
 		const galleryClass = lightGallery(gallery, {
 			plugins: [lgVideo],
 			licenseKey: '7EC452A9-0CFD441C-BD984C7C-17C8456E',
 			speed: 500,
 			// Если элементы помечены [data-gallery-item] (например, внутри слайдера), берём только их
-			selector: gallery.querySelector('[data-gallery-item]') ? '[data-gallery-item]' : '',
+			selector: hasMarkedItems ? '[data-gallery-item]' : '',
 			// Видео стартует сразу при открытии
 			autoplayFirstVideo: true,
 			// Iframe (Rutube) как обычное видео: 16:9 (пропорции — в lightgallery-white.scss), вписан в экран по высоте

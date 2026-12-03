@@ -10,7 +10,11 @@ $bpMobile: toEm(variables.$mobile);
 //====================================================================================================
 .contact-popup {
   .popup__content {
+    display: flex;
+    flex-direction: column;
     max-width: toRem(420);
+    max-height: calc(100dvh - #{toRem(32)});
+    min-height: 0;
     padding: toRem(24) 0 toRem(20);
     border-radius: toRem(22);
 
@@ -37,6 +41,7 @@ $bpMobile: toEm(variables.$mobile);
   // Заголовок, кнопка закрытия и зелёная линия под ними
   &__head {
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     gap: toRem(8);
     min-height: toRem(48);
@@ -72,6 +77,11 @@ $bpMobile: toEm(variables.$mobile);
   }
 
   &__body {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: toRem(16) toRem(16) 0;
   }
 
@@ -144,27 +154,43 @@ $bpMobile: toEm(variables.$mobile);
     gap: toRem(12);
   }
 
-  // Поле с трубкой слева
+  &__form-title { margin-bottom: toRem(12); }
+
+  &__field {
+    display: grid;
+    gap: toRem(6);
+    line-height: toRem(20);
+
+    label span { color: var(--offer-color); }
+  }
+
   &__input {
     width: 100%;
     height: toRem(48);
-    padding: 0 toRem(16) 0 toRem(44);
+    padding: 0 toRem(16);
     border: toRem(1) solid var(--border-color);
     border-radius: toRem(8);
-    background: var(--surface-color) url("../img/contact/phone.svg") left toRem(16) center / toRem(20) no-repeat;
+    background-color: var(--surface-color);
     color: var(--text-color);
     font-size: toRem(16);
     line-height: toRem(24);
     transition: border-color 0.2s;
 
     &::placeholder {
-      color: var(--border-color);
+      color: var(--text-secondary-color);
     }
 
     &:focus {
       border-color: var(--brand-color);
       outline: none;
     }
+
+    &--phone {
+      padding-left: toRem(44);
+      background: var(--surface-color) url("../img/contact/phone.svg") left toRem(16) center / toRem(20) no-repeat;
+    }
+
+    &[aria-invalid="true"] { border-color: var(--offer-color); }
   }
 
   &__submit {
@@ -172,7 +198,7 @@ $bpMobile: toEm(variables.$mobile);
     justify-content: center;
     align-items: center;
     gap: toRem(8);
-    height: toRem(48);
+    min-height: toRem(48);
     border-radius: toRem(8);
     background-color: var(--brand-color);
     color: var(--text-light-color);
@@ -199,7 +225,10 @@ $bpMobile: toEm(variables.$mobile);
   }
 
   &__policy {
-    color: var(--text-muted-color);
+    display: flex;
+    align-items: flex-start;
+    gap: toRem(8);
+    color: var(--text-secondary-color);
     font-size: toRem(12);
     line-height: toRem(17);
 
@@ -207,5 +236,24 @@ $bpMobile: toEm(variables.$mobile);
       display: inline;
       text-decoration: underline;
     }
+
+    input {
+      flex: 0 0 toRem(16);
+      width: toRem(16);
+      height: toRem(16);
+      accent-color: var(--brand-color);
+    }
   }
+
+  &__error,
+  &__status {
+    font-size: toRem(13);
+    line-height: toRem(18);
+
+    &:empty { display: none; }
+  }
+
+  &__error { color: var(--offer-color); }
+  &__status { color: var(--text-secondary-color); }
+  &--measure &__submit::before { display: none; }
 }

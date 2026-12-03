@@ -209,6 +209,8 @@ $collapse: 0.3s;
 
   &__dropdown-link {
     display: block;
+    width: 100%;
+    text-align: left;
     padding: toRem(8) toRem(24);
     color: var(--text-menu-color);
     font-size: toRem(16);
@@ -239,7 +241,7 @@ $collapse: 0.3s;
       &::after {
         content: "";
         position: absolute;
-        top: toRem(59);
+        top: toRem(55);
         right: 0;
         left: 0;
         height: toRem(1);
@@ -261,12 +263,12 @@ $collapse: 0.3s;
     @media (max-width: $bpHeader) {
       flex-wrap: wrap;
       min-height: 0;
-      padding: toRem(8) 0 toRem(12);
+      padding: toRem(6) 0 toRem(8);
 
-      // Без поиска остаётся строка 60: 8 + 44 + 8
+      // Без поиска остаётся строка 56: 6 + 44 + 6.
       ._header-fixed & {
         min-height: 0;
-        padding-bottom: toRem(8);
+        padding-bottom: toRem(6);
       }
     }
   }
@@ -383,20 +385,76 @@ $collapse: 0.3s;
     }
   }
 
-  // Поиск
-  &__search {
-    position: relative;
-    flex: 1 1 auto;
+  &__city {
+    display: inline-flex;
+    align-items: center;
+    gap: toRem(6);
     min-width: 0;
-    max-width: toRem(580);
-    margin: 0 toRem(35);
+    min-height: toRem(36);
+    color: var(--brand-color);
+    font-size: toRem(14);
+    font-weight: 600;
+
+    img {
+      flex-shrink: 0;
+    }
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &--desktop {
+      max-width: toRem(155);
+    }
+
+    &--footer {
+      display: none;
+
+      @media (max-width: $bpMobile) {
+        display: inline-flex;
+        align-items: flex-end;
+        min-height: toRem(44);
+        gap: toRem(5);
+        color: var(--text-color);
+        font-weight: 400;
+        line-height: toRem(19);
+
+        img { margin-bottom: toRem(2); }
+      }
+    }
+
+    &--menu {
+      align-self: center;
+      max-width: 100%;
+      min-height: toRem(44);
+    }
+
+    &:focus-visible {
+      outline: toRem(2) solid var(--brand-color);
+      outline-offset: toRem(2);
+    }
+  }
+
+  &__city-label {
+    position: absolute;
+    width: toRem(1);
+    height: toRem(1);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__search-row {
+    display: contents;
 
     @media (max-width: $bpHeader) {
-      flex-basis: 100%;
+      display: flex;
+      align-items: center;
+      flex: 0 0 100%;
       order: 1;
-      max-width: none;
       height: toRem(44);
-      margin: toRem(16) 0 0;
+      margin-top: toRem(14);
       transition: height $collapse, margin-top $collapse, opacity $collapse, visibility $collapse;
 
       ._header-fixed & {
@@ -406,6 +464,19 @@ $collapse: 0.3s;
         opacity: 0;
         visibility: hidden;
       }
+    }
+  }
+
+  &__search {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: toRem(580);
+    margin: 0 toRem(35);
+
+    @media (max-width: $bpHeader) {
+      max-width: none;
+      margin: 0;
     }
   }
 
@@ -1050,7 +1121,7 @@ $collapse: 0.3s;
     flex-direction: column;
     gap: toRem(10);
     // Снизу в макете большой отступ до линии
-    padding: toRem(10) toRem(18) toRem(35);
+      padding: toRem(10) toRem(18) toRem(16);
     border-bottom: toRem(1) solid var(--brand-border-color);
   }
 

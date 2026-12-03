@@ -214,7 +214,7 @@ function initMobileMenu() {
    * Создаёт панель подменю по вложенному списку
    * @param {string} title — название раздела для строки «назад»
    * @param {string} href — адрес страницы раздела
-   * @param {HTMLElement} source — ul с пунктами (li > a и, возможно, li > ul)
+   * @param {HTMLElement} source — список ссылок, кнопок и вложенных разделов
    * @returns {HTMLElement} панель
    */
   const buildPanel = (title, href, source) => {
@@ -231,16 +231,21 @@ function initMobileMenu() {
 
     const list = panel.querySelector('ul');
     source.querySelectorAll(':scope > li').forEach((li) => {
-      const link = li.querySelector(':scope > a');
+      const link = li.querySelector(':scope > a, :scope > button[data-popup]');
       if (!link) return;
       const nested = li.querySelector(':scope > ul');
       const item = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = link.getAttribute('href');
-      a.textContent = link.textContent.trim();
-      a.className = nested ? 'mobile-menu__link' : 'mobile-menu__link mobile-menu__link--leaf';
-      if (nested) a.submenuSource = nested;
-      item.append(a);
+      const action = document.createElement(link.localName);
+      if (link.matches('a')) {
+        action.href = link.getAttribute('href');
+      } else {
+        action.type = 'button';
+        action.dataset.popup = link.dataset.popup;
+      }
+      action.textContent = link.textContent.trim();
+      action.className = nested ? 'mobile-menu__link' : 'mobile-menu__link mobile-menu__link--leaf';
+      if (nested) action.submenuSource = nested;
+      item.append(action);
       list.append(item);
     });
 

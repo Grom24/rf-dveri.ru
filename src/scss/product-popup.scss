@@ -148,7 +148,7 @@
     border-radius: toRem(6);
 
     button,
-    output {
+    input {
       display: grid;
       place-items: center;
       min-width: toRem(32);
@@ -165,9 +165,20 @@
       }
     }
 
-    output {
+    input {
+      width: toRem(52);
       padding-inline: toRem(4);
       border-inline: toRem(1) solid var(--line-dark-color);
+      border-radius: 0;
+      background-color: var(--surface-color);
+      color: var(--text-color);
+      text-align: center;
+      appearance: textfield;
+
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        appearance: none;
+      }
     }
   }
 
@@ -186,6 +197,9 @@
   }
 
   &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex: 1 1 auto;
     min-height: toRem(44);
     padding: toRem(8);
@@ -208,11 +222,7 @@
     }
   }
 
-  &__notice:not(:empty) {
-    margin-top: toRem(8);
-  }
-
-  :is(button, summary):focus-visible {
+  :is(a, button, input, summary):focus-visible {
     outline: toRem(2) solid currentColor;
     outline-offset: toRem(2);
   }

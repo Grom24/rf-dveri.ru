@@ -377,7 +377,8 @@ class Popup {
 	}
 	_focusCatch(e) {
 		const focusable = this.targetOpen.element.querySelectorAll(this._focusEl);
-		const focusArray = Array.prototype.slice.call(focusable);
+		const focusArray = Array.from(focusable).filter((element) => !element.closest('[hidden]'));
+		if (!focusArray.length) return;
 		const focusedIndex = focusArray.indexOf(document.activeElement);
 
 		if (e.shiftKey && focusedIndex === 0) {

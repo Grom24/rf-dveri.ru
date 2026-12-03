@@ -33,18 +33,18 @@ function initProductPreview() {
   const currency = new Intl.NumberFormat('ru-RU', {style: 'currency', currency: 'RUB', minimumFractionDigits: 0});
   const plural = new Intl.PluralRules('ru-RU');
   const itemLabels = {one: 'товар', few: 'товара', many: 'товаров', other: 'товара'};
-  const checkoutNotice = cartPopup.querySelector('[data-preview-checkout-notice]');
+  const amountInput = cartPopup.querySelector('[data-cart-amount]');
   const decrease = cartPopup.querySelector('[data-cart-quantity="-1"]');
   const selection = cartPopup.querySelector('details');
   const cartItems = selection.querySelector('[data-product-items]');
   let activeCartItem;
 
-  function updateCart() {
+  function updateCart(syncInput = true) {
     const {amount, price} = activeCartItem;
     const total = Array.from(cart.values()).reduce((sum, item) => sum + item.amount, 0);
     updateBadgeCount(cartBadges, total);
     cartPopup.querySelector('[data-cart-count]').textContent = `Всего в вашей корзине ${total} ${itemLabels[plural.select(total)]}`;
-    cartPopup.querySelector('[data-cart-amount]').textContent = amount;
+    if (syncInput) amountInput.value = amount;
     cartPopup.querySelector('[data-cart-price]').textContent = currency.format(price * amount);
     decrease.disabled = amount === 1;
     const rows = Array.from(cart.values(), ({name, amount}) => {
@@ -91,7 +91,6 @@ function initProductPreview() {
     cart.set(key, activeCartItem);
     fillProductPopup(cartPopup, product);
     selection.open = false;
-    checkoutNotice.textContent = '';
     updateCart();
     button.dataset.popup = '#cart-added';
   });
@@ -99,14 +98,32 @@ function initProductPreview() {
   cartPopup.addEventListener('click', (event) => {
     const quantity = event.target.closest('[data-cart-quantity]');
     if (quantity && activeCartItem) {
-      activeCartItem.amount = Math.max(1, activeCartItem.amount + Number(quantity.dataset.cartQuantity));
+      const amount = activeCartItem.amount + Number(quantity.dataset.cartQuantity);
+      if (!Number.isSafeInteger(amount) || amount < 1) return;
+      activeCartItem.amount = amount;
       if (quantity === decrease && activeCartItem.amount === 1) {
         cartPopup.querySelector('[data-cart-quantity="1"]').focus();
       }
       updateCart();
     }
-    if (event.target.closest('[data-preview-checkout]')) {
-      checkoutNotice.textContent = 'Оформление заказа доступно на сайте магазина.';
+  });
+
+  amountInput.addEventListener('input', () => {
+    const amount = amountInput.valueAsNumber;
+    if (!activeCartItem || !/^\d+$/.test(amountInput.value) || !amountInput.validity.valid || !Number.isSafeInteger(amount)) return;
+    activeCartItem.amount = amount;
+    updateCart(false);
+  });
+
+  function resetAmountInput() {
+    if (activeCartItem) amountInput.value = activeCartItem.amount;
+  }
+
+  amountInput.addEventListener('blur', resetAmountInput);
+  amountInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      resetAmountInput();
     }
   });
 }

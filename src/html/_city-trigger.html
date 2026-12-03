@@ -1,0 +1,10 @@
+<button type="button" class="header__city header__city--{{ placement }} ShowInfoAboutCities" aria-haspopup="dialog">
+  <if condition="placement === 'footer'">
+    <img src="/img/city-popup/footer-pin.svg" alt="" width="12" height="16">
+  </if>
+  <else>
+    <img src="/img/footer/pin-2026.svg" alt="" width="14" height="18">
+  </else>
+  <b class="header__city-label">Выбрать город:</b>
+  <span data-city-current>Москва</span>
+</button>

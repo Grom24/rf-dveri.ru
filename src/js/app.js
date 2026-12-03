@@ -100,6 +100,8 @@ mhzFunctions.showMore();
 */
 import './libs/popup.js'
 import './files/shop-popup.js'
+import './files/city-picker.js'
+import './files/forms/request-preview.js'
 
 /*
 Модуль анимации (параллакс) объектов во время движения мыши

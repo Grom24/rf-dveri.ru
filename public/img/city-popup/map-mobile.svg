@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="200" height="120" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#208;&#148;&#208;&#181;&#208;&#186;&#208;&#190;&#209;&#128; / &#208;&#186;&#208;&#176;&#209;&#128;&#209;&#130;&#208;&#176;" clip-path="url(#clip0_0_11)">
+<g id="Group">
+<path id="Vector" d="M0 100C50 80 90 40 200 30" stroke-width="2" stroke="#2D7500" stroke-opacity="0.12"/>
+<path id="Vector_2" d="M60 0L130 120" stroke-width="2" stroke="#2D7500" stroke-opacity="0.12"/>
+<path id="Vector_3" d="M150 0L170 120" stroke-width="2" stroke="#2D7500" stroke-opacity="0.12"/>
+<path id="Vector_4" d="M0 50L200 70" stroke-width="2" stroke="#2D7500" stroke-opacity="0.12"/>
+</g>
+<path id="Vector_5" d="M182 28C185.314 28 188 25.3137 188 22C188 18.6863 185.314 16 182 16C178.686 16 176 18.6863 176 22C176 25.3137 178.686 28 182 28Z" fill="white" stroke-width="2" stroke="#2D7500" stroke-opacity="0.35"/>
+<path id="Vector_6" d="M182 24.5C183.381 24.5 184.5 23.3807 184.5 22C184.5 20.6193 183.381 19.5 182 19.5C180.619 19.5 179.5 20.6193 179.5 22C179.5 23.3807 180.619 24.5 182 24.5Z" fill="#2D7500" fill-opacity="0.7"/>
+</g>
+<defs>
+<clipPath id="clip0_0_11">
+<rect width="200" height="120" fill="white"/>
+</clipPath>
+</defs>
+</svg>

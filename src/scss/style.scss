@@ -121,6 +121,7 @@ body {
 @include meta.load-css("footer");
 @include meta.load-css("mobile-nav");
 @include meta.load-css("contact-popup");
+@include meta.load-css("city-popup");
 @include meta.load-css("product-popup");
 
 // Подключение стилей отдельных страниц

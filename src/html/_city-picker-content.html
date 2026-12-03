@@ -1,0 +1,144 @@
+<div class="city-picker InfoAboutCities">
+  <div class="city-popup__head">
+    <div class="city-popup__handle" data-dragclose aria-hidden="true"></div>
+    <picture class="city-popup__map">
+      <source media="(max-width: 767.98px)" srcset="/img/city-popup/map-mobile.svg" width="200" height="120">
+      <img src="/img/city-popup/map.svg" alt="" width="320" height="150">
+    </picture>
+    <h2 class="city-popup__title" id="city-select-title">Выберите город</h2>
+    <button type="button" class="city-popup__close" data-fancybox-close aria-label="Закрыть">
+      <picture>
+        <source media="(max-width: 767.98px)" srcset="/img/city-popup/close-mobile.svg" width="12" height="12">
+        <img src="/img/city-popup/close.svg" alt="" width="14" height="14">
+      </picture>
+    </button>
+    <form class="city-popup__search" id="ModalForm_SelectionCity">
+      <button type="submit" aria-label="Выбрать введённый город">
+        <img src="/img/city-popup/search.svg" alt="" width="20" height="20">
+      </button>
+      <input type="search" id="city" name="city" data-city-search placeholder="Введите название города" aria-label="Введите название города" autocomplete="off">
+    </form>
+    <div class="city-popup__search-error UserCityError" aria-live="polite"></div>
+  </div>
+  <div class="popup__body city-popup__body">
+    <section class="city-popup__quick" data-city-section>
+      <h3 class="city-popup__subtitle">Быстрый выбор</h3>
+      <ul class="city-popup__quick-list">
+        <li><span data-city="Москва"><button type="button" class="city-popup__city city-popup__city--quick" data-city-option aria-pressed="true">Москва</button></span></li>
+        <li><span data-city="Санкт-Петербург"><button type="button" class="city-popup__city city-popup__city--quick" data-city-option aria-pressed="false">Санкт-Петербург</button></span></li>
+        <li><span data-city="Нижний Новгород"><button type="button" class="city-popup__city city-popup__city--quick" data-city-option aria-pressed="false">Нижний Новгород</button></span></li>
+        <li><span data-city="Рязань"><button type="button" class="city-popup__city city-popup__city--quick" data-city-option aria-pressed="false">Рязань</button></span></li>
+        <li><span data-city="Ростов-на-Дону"><button type="button" class="city-popup__city city-popup__city--quick" data-city-option aria-pressed="false">Ростов-на-Дону</button></span></li>
+      </ul>
+    </section>
+    <section class="city-popup__other" data-city-section>
+      <h3 class="city-popup__subtitle">Другие города</h3>
+      <div class="city-popup__columns">
+        <div class="city-popup__column" data-city-column>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">Б</b>
+            <ul>
+              <li><span data-city="Белгород"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Белгород</button></span></li>
+              <li><span data-city="Брянск"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Брянск</button></span></li>
+            </ul>
+          </div>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">В</b>
+            <ul>
+              <li><span data-city="Владивосток"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Владивосток</button></span></li>
+              <li><span data-city="Владимир"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Владимир</button></span></li>
+              <li><span data-city="Волгоград"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Волгоград</button></span></li>
+              <li><span data-city="Воронеж"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Воронеж</button></span></li>
+            </ul>
+          </div>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">Е</b>
+            <ul>
+              <li><span data-city="Екатеринбург"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Екатеринбург</button></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="city-popup__column" data-city-column>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">И</b>
+            <ul>
+              <li><span data-city="Ижевск"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Ижевск</button></span></li>
+              <li><span data-city="Иркутск"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Иркутск</button></span></li>
+            </ul>
+          </div>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">К</b>
+            <ul>
+              <li><span data-city="Казань"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Казань</button></span></li>
+              <li><span data-city="Калуга"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Калуга</button></span></li>
+              <li><span data-city="Киров"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Киров</button></span></li>
+              <li><span data-city="Кострома"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Кострома</button></span></li>
+              <li><span data-city="Краснодар"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Краснодар</button></span></li>
+              <li><span data-city="Красноярск"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Красноярск</button></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="city-popup__column" data-city-column>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">Л</b>
+            <ul>
+              <li><span data-city="Липецк"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Липецк</button></span></li>
+            </ul>
+          </div>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">Н</b>
+            <ul>
+              <li><span data-city="Новосибирск"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Новосибирск</button></span></li>
+            </ul>
+          </div>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">П</b>
+            <ul>
+              <li><span data-city="Пенза"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Пенза</button></span></li>
+              <li><span data-city="Пермь"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Пермь</button></span></li>
+            </ul>
+          </div>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">С</b>
+            <ul>
+              <li><span data-city="Самара"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Самара</button></span></li>
+              <li><span data-city="Саратов"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Саратов</button></span></li>
+              <li><span data-city="Смоленск"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Смоленск</button></span></li>
+              <li><span data-city="Ставрополь"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Ставрополь</button></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="city-popup__column" data-city-column>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">Т</b>
+            <ul>
+              <li><span data-city="Тамбов"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Тамбов</button></span></li>
+              <li><span data-city="Тверь"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Тверь</button></span></li>
+              <li><span data-city="Тула"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Тула</button></span></li>
+            </ul>
+          </div>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">У</b>
+            <ul>
+              <li><span data-city="Ульяновск"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Ульяновск</button></span></li>
+              <li><span data-city="Уфа"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Уфа</button></span></li>
+            </ul>
+          </div>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">Ч</b>
+            <ul>
+              <li><span data-city="Челябинск"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Челябинск</button></span></li>
+            </ul>
+          </div>
+          <div class="city-popup__group" data-city-group>
+            <b class="city-popup__letter" aria-hidden="true">Я</b>
+            <ul>
+              <li><span data-city="Ярославль"><button type="button" class="city-popup__city" data-city-option aria-pressed="false">Ярославль</button></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <p data-city-empty role="status" hidden>Город не найден</p>
+  </div>
+</div>

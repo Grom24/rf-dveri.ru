@@ -9,6 +9,7 @@
           <a href="#" class="header__messenger" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="/img/header/whatsapp.svg" alt="" width="24" height="24"></a>
           <a href="#" class="header__messenger" target="_blank" rel="noopener" aria-label="MAX"><img src="/img/header/max.png" alt="" width="24" height="24"></a>
         </div>
+        <include src="src/html/_city-trigger.html" locals='{"placement":"desktop"}'></include>
       </div>
 
       <nav class="header__service" aria-label="Информация для покупателей">
@@ -23,7 +24,7 @@
           <li class="header__service-item">
             <a href="#" class="header__service-link header__service-link--dropdown" aria-haspopup="true">Услуги</a>
             <ul class="header__dropdown" id="dropdown-services">
-              <li><a href="#" class="header__dropdown-link">Замер</a></li>
+              <li><button type="button" class="header__dropdown-link" data-popup="#measure">Замер</button></li>
               <li><a href="#" class="header__dropdown-link">Доставка и оплата</a></li>
               <li><a href="#" class="header__dropdown-link">Установка дверей</a></li>
             </ul>
@@ -64,20 +65,22 @@
         Каталог
       </button>
 
-      <!-- data-hints-link — адрес подсказок, {query} заменяется на введённый текст;
-           data-hints-min-length — со скольки символов отправлять запрос -->
-      <form
-        action="/search/search_do/"
-        class="header__search"
-        role="search"
-        data-search-hints
-        data-hints-link="/udata/search/getSearchHints/{query}/.json"
-        data-hints-min-length="3"
-      >
-        <input type="search" name="search_string" class="header__search-input" placeholder="Поиск по каталогу..." aria-label="Поиск по каталогу" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-hints" aria-autocomplete="list">
-        <button type="submit" class="header__search-btn" aria-label="Найти"></button>
-        <div class="search-hints" id="search-hints" role="listbox" aria-label="Подсказки поиска" hidden></div>
-      </form>
+      <div class="header__search-row">
+        <!-- data-hints-link — адрес подсказок, {query} заменяется на введённый текст;
+             data-hints-min-length — со скольки символов отправлять запрос -->
+        <form
+          action="/search/search_do/"
+          class="header__search"
+          role="search"
+          data-search-hints
+          data-hints-link="/udata/search/getSearchHints/{query}/.json"
+          data-hints-min-length="3"
+        >
+          <input type="search" name="search_string" class="header__search-input" placeholder="Поиск по каталогу..." aria-label="Поиск по каталогу" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-hints" aria-autocomplete="list">
+          <button type="submit" class="header__search-btn" aria-label="Найти"></button>
+          <div class="search-hints" id="search-hints" role="listbox" aria-label="Подсказки поиска" hidden></div>
+        </form>
+      </div>
 
       <ul class="header__actions">
         <li class="header__actions-item header__actions-item--login">
@@ -477,10 +480,10 @@
 
           <ul class="catalog-menu__actions">
             <li>
-              <a href="#" class="catalog-menu__action">
+              <button type="button" class="catalog-menu__action" data-popup="#measure">
                 <img src="/img/catalog-menu/measure.svg" alt="" width="22" height="22">
                 Вызвать замерщика
-              </a>
+              </button>
             </li>
             <li>
               <button type="button" class="catalog-menu__action" data-popup="#contact">
@@ -534,8 +537,9 @@
         </div>
         <div class="mobile-menu__quick">
           <button type="button" class="mobile-menu__quick-link" data-popup="#contact">Заказать звонок</button>
-          <a href="#" class="mobile-menu__quick-link">Вызвать замерщика</a>
+          <button type="button" class="mobile-menu__quick-link" data-popup="#measure">Вызвать замерщика</button>
         </div>
+        <include src="src/html/_city-trigger.html" locals='{"placement":"menu"}'></include>
       </div>
 
       <ul class="mobile-menu__list mobile-menu__list--catalog">

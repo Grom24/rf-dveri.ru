@@ -3,11 +3,16 @@
     <div class="footer__body">
       <div class="footer__contacts">
         <p class="footer__label">Телефоны</p>
-        <p class="footer__phones">
-          <a href="tel:+74955324941">+7 (495) 532-49-41</a>
-          <a href="tel:+74955321939">+7 (495) 532-19-39</a>
-        </p>
-        <p class="footer__hours"><span class="footer__hours-desktop">Приём заказов по телефону ежедневно с&nbsp;10.00 до&nbsp;20.00</span><span class="footer__hours-mobile">Ежедневно с 10:00 до 20:00</span></p>
+        <div class="footer__region">
+          <div class="footer__phone-block">
+            <p class="footer__phones">
+              <a href="tel:+74955324941">+7 (495) 532-49-41</a>
+              <a href="tel:+74955321939">+7 (495) 532-19-39</a>
+            </p>
+            <p class="footer__hours"><span class="footer__hours-desktop">Приём заказов по телефону ежедневно с&nbsp;10.00 до&nbsp;20.00</span><span class="footer__hours-mobile">Ежедневно с 10:00 до 20:00</span></p>
+          </div>
+          <include src="src/html/_city-trigger.html" locals='{"placement":"footer"}'></include>
+        </div>
         <button type="button" class="footer__callback" data-popup="#contact">Заказать звонок</button>
       <nav class="footer__mobile-menu" aria-label="Разделы сайта">
         <details class="footer__mobile-section">
@@ -31,7 +36,7 @@
         <details class="footer__mobile-section">
           <summary class="footer__mobile-summary">Сервис и доставка</summary>
           <ul class="footer__mobile-links">
-              <li><a href="#">Вызов замерщика</a></li>
+              <li><button type="button" data-popup="#measure">Вызов замерщика</button></li>
               <li><a href="#">Доставка и оплата</a></li>
               <li><a href="#">Установка дверей</a></li>
           </ul>
@@ -136,7 +141,7 @@
         <div class="footer__group footer__group--service">
           <p class="footer__group-title">Сервис</p>
           <ul class="footer__links">
-            <li><a href="#">Вызов замерщика</a></li>
+            <li><button type="button" data-popup="#measure">Вызов замерщика</button></li>
             <li><a href="#">Доставка и оплата</a></li>
             <li><a href="#">Установка дверей</a></li>
           </ul>

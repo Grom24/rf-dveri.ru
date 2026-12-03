@@ -1,0 +1,15 @@
+<article class="tv-card">
+  <div class="tv-card__media">
+    <img class="tv-card__image" src="{{ img }}" alt="" width="{{ width }}" height="{{ height }}" loading="lazy">
+    <if condition="video">
+      <a class="tv-card__watch" href="{{ video }}" data-src="{{ video }}" data-gallery-item data-poster="{{ img }}" data-sub-html="{{ title }}" aria-label="Смотреть видео: {{ title }}"></a>
+    </if>
+    <span class="tv-card__play" aria-hidden="true">
+      <img src="/img/home/tv-play.svg" alt="" width="20" height="20">
+    </span>
+  </div>
+  <div class="tv-card__body">
+    <h3 class="tv-card__title">{{ title }}</h3>
+    <p class="tv-card__date"><time datetime="{{ date }}">{{ dateText }}</time> · {{ duration }}</p>
+  </div>
+</article>

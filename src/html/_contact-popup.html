@@ -1,4 +1,4 @@
-<div id="contact" aria-hidden="true" class="popup contact-popup">
+<div id="contact" aria-hidden="true" class="popup contact-popup" data-nohash data-popup-lock-delay="0">
   <div class="popup__wrapper">
     <div class="popup__content" role="dialog" aria-modal="true" aria-labelledby="contact-title">
       <div class="popup__dragclose" data-dragclose></div>
@@ -35,21 +35,8 @@
           </li>
         </ul>
 
-        <form action="#" class="contact-popup__form">
-          <label class="contact-popup__subtitle" for="contact-phone">Заказать звонок</label>
-          <input
-            id="contact-phone"
-            class="contact-popup__input"
-            type="tel"
-            name="phone"
-            placeholder="+7 (___) ___-__-__"
-            autocomplete="tel"
-            required
-            data-inputmask="'mask': '+7 (999) 999-99-99', 'showMaskOnHover': false"
-          >
-          <button type="submit" class="contact-popup__submit">Заказать звонок</button>
-          <p class="contact-popup__policy">Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="#">Политикой обработки персональных данных</a></p>
-        </form>
+        <h3 class="contact-popup__subtitle contact-popup__form-title">Заказать звонок</h3>
+        <include src="src/html/_request-form.html" locals='{"id":"contact","formId":"219","callback":true,"submit":"Заказать звонок"}'></include>
       </div>
     </div>
   </div>

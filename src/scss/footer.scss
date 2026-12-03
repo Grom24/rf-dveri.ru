@@ -40,6 +40,12 @@ $bpMobile: toEm(variables.$mobile);
   }
 
   &__label { color: var(--text-secondary-color); font-size: toRem(12); line-height: toRem(16); }
+  &__phone-block {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(12);
+  }
+
   &__phones {
     display: flex;
     flex-direction: column;
@@ -110,10 +116,11 @@ $bpMobile: toEm(variables.$mobile);
     flex-direction: column;
     gap: toRem(6);
     color: var(--text-secondary-color);
-    a {
+    :is(a, button) {
       position: relative;
       display: inline-block;
       padding-left: toRem(16);
+      text-align: left;
       &::before {
         content: "";
         position: absolute;
@@ -160,7 +167,7 @@ $bpMobile: toEm(variables.$mobile);
     font-size: toRem(12);
     line-height: toRem(16);
   }
-  &__phones a:hover, &__links a:hover, &__legal a:hover { color: var(--brand-dark-color); }
+  &__phones a:hover, &__links :is(a, button):hover, &__legal a:hover { color: var(--brand-dark-color); }
 
   &__hours-mobile,
   &__mobile-menu,
@@ -197,15 +204,24 @@ $bpMobile: toEm(variables.$mobile);
       display: none;
     }
 
-    &__phones {
+    &__region {
+      display: flex;
+      align-items: flex-end;
       order: 0;
+      gap: toRem(16);
+    }
+
+    &__phone-block {
+      flex: 0 0 auto;
+      gap: toRem(2);
+    }
+
+    &__phones {
       gap: toRem(2);
     }
 
     &__hours {
-      order: 1;
-      margin-top: toRem(-14);
-      color: var(--text-muted-color);
+      color: var(--text-secondary-color);
       font-size: toRem(12);
       line-height: toRem(16);
     }
@@ -262,9 +278,11 @@ $bpMobile: toEm(variables.$mobile);
       padding: 0 0 toRem(12);
       color: var(--text-secondary-color);
 
-      a {
+      :is(a, button) {
         display: block;
+        width: 100%;
         padding: toRem(8) 0;
+        text-align: left;
 
         &:hover { color: var(--brand-color); }
       }
@@ -287,24 +305,16 @@ $bpMobile: toEm(variables.$mobile);
     &__socials {
       order: 5;
       flex-wrap: wrap;
-      gap: 0;
-      color: var(--brand-color);
-
-      li { display: inline-flex; }
-      li + li::before { content: "·"; margin: 0 toRem(4); }
+      gap: toRem(11);
     }
 
     &__social {
-      display: inline;
-      width: auto;
-      height: auto;
-      border-radius: 0;
-      background: none;
-
-      img { display: none; }
+      width: toRem(44);
+      height: toRem(44);
+      border-radius: toRem(10);
     }
 
-    &__social-name { display: inline; }
+    &__social-name { display: none; }
 
     &__bottom {
       display: block;

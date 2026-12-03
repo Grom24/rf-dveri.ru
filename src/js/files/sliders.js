@@ -94,7 +94,7 @@ function initPromosSlider() {
 }
 
 /**
- * Запускает слайдер «Наш TV»: 4 видео вплоть до 768, на телефонах 2, ниже 520 — 1
+ * Три ролика на широком экране, два на планшете и один на телефоне.
  */
 function initTvSlider() {
   const slider = document.querySelector('.tv__slider');
@@ -103,8 +103,8 @@ function initTvSlider() {
   new Splide(slider, {
     // Без клонов (не loop), чтобы lightGallery не видел дубли видео
     type: 'slide',
-    perPage: 4,
-    gap: '1.25rem',
+    perPage: 3,
+    gap: '0.9375rem',
     arrows: false,
     pagination: true,
     classes: PRODUCT_PAGINATION_CLASSES,

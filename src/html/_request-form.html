@@ -1,0 +1,30 @@
+<form action="#" method="post" class="contact-popup__form" data-request-preview>
+  <input type="hidden" name="system_form_id" value="{{ formId }}">
+  <div class="contact-popup__field">
+    <label for="{{ id }}-name">Имя <span aria-hidden="true">*</span></label>
+    <input id="{{ id }}-name" class="contact-popup__input" type="text" name="data[new][name]" autocomplete="name" pattern=".*\S.*" required>
+  </div>
+  <div class="contact-popup__field">
+    <label for="{{ id }}-phone">Телефон <span aria-hidden="true">*</span></label>
+    <input id="{{ id }}-phone" class="contact-popup__input contact-popup__input--phone" type="tel" name="data[new][phone]" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" pattern="\+7 \([3489][0-9]{2}\) [0-9]{3}-[0-9]{2}-[0-9]{2}" aria-describedby="{{ id }}-phone-error" data-phone-mask required>
+    <p class="contact-popup__error" id="{{ id }}-phone-error" data-phone-error aria-live="polite"></p>
+  </div>
+  <if condition="callback">
+    <div class="contact-popup__field">
+      <label for="{{ id }}-email">Email <span aria-hidden="true">*</span></label>
+      <input id="{{ id }}-email" class="contact-popup__input" type="email" name="data[new][email]" autocomplete="email" required>
+    </div>
+  </if>
+  <else>
+    <div class="contact-popup__field">
+      <label for="{{ id }}-time">Удобное время</label>
+      <input id="{{ id }}-time" class="contact-popup__input" type="text" name="data[new][time]" placeholder="Например, после 18:00">
+    </div>
+  </else>
+  <label class="contact-popup__policy">
+    <input type="checkbox" name="personal_data" value="1" required>
+    <span>Согласен с <a href="/politika-zawity-i-obrabotki-personalnyh-dannyh/">политикой обработки персональных данных</a></span>
+  </label>
+  <button type="submit" class="contact-popup__submit">{{ submit }}</button>
+  <p class="contact-popup__status" data-request-status role="status"></p>
+</form>

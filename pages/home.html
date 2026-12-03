@@ -88,16 +88,18 @@
         <section class="popular">
           <div class="popular__container">
             <div class="popular__head section-head">
-              <h2 class="section-title">Популярные категории</h2>
+              <h2 class="section-title"><span class="home-section__full">Популярные категории</span><span class="home-section__short">Популярные</span></h2>
               <a href="#" class="section-head__link link-more link-more--arrow">Все категории</a>
             </div>
             <ul class="popular__grid">
-              <li><include src="src/html/_category-card.html" locals='{"img": "/img/home/popular-01.png", "name": "Массив дерева", "href": "#"}'></include></li>
-              <li><include src="src/html/_category-card.html" locals='{"img": "/img/home/popular-02.png", "name": "Стеклянные", "href": "#"}'></include></li>
-              <li><include src="src/html/_category-card.html" locals='{"img": "/img/home/popular-03.png", "name": "Пластиковые", "href": "#"}'></include></li>
-              <li><include src="src/html/_category-card.html" locals='{"img": "/img/home/popular-04.png", "name": "Под покраску", "href": "#"}'></include></li>
-              <li><include src="src/html/_category-card.html" locals='{"img": "/img/home/popular-05.png", "name": "Влагостойкие", "href": "#"}'></include></li>
-              <li><include src="src/html/_category-card.html" locals='{"img": "/img/home/popular-06.png", "name": "Эмаль", "href": "#"}'></include></li>
+              <li><include src="src/html/_category-card.html" locals='{"img":"/img/home/popular-01.png","name":"Массив дерева","href":"/mezhkomnatnye-dveri-ot-proizvoditelya/material/massiv_dereva/"}'></include></li>
+              <li><include src="src/html/_category-card.html" locals='{"img":"/img/home/popular-02.png","name":"Стеклянные","href":"/mezhkomnatnye-dveri-ot-proizvoditelya/material/steklyannye_dveri/"}'></include></li>
+              <li><include src="src/html/_category-card.html" locals='{"img":"/img/home/popular-03.png","name":"Пластиковые","href":"/mezhkomnatnye-dveri-ot-proizvoditelya/material/plastikovye_dveri/"}'></include></li>
+              <li><include src="src/html/_category-card.html" locals='{"img":"/img/home/popular-04.png","name":"Под покраску","href":"/mezhkomnatnye-dveri-ot-proizvoditelya/pokrytie/dveri-pod-pokrasku/"}'></include></li>
+              <li><include src="src/html/_category-card.html" locals='{"img":"/img/home/popular-05.png","name":"Влагостойкие","href":"/mezhkomnatnye-dveri-ot-proizvoditelya/naznachenie/vlagostojkie-dveri/"}'></include></li>
+              <li><include src="src/html/_category-card.html" locals='{"img":"/img/home/popular-06.png","name":"Эмаль","href":"/mezhkomnatnye-dveri-ot-proizvoditelya/pokrytie/emal/"}'></include></li>
+              <li class="popular__mobile-tile"><include src="src/html/_category-card.html" locals='{"img":"/img/home/popular-07.png","name":"Входные","href":"/vhodnye-dveri/"}'></include></li>
+              <li class="popular__mobile-tile"><include src="src/html/_category-card.html" locals='{"img":"/img/home/popular-08.png","name":"Фурнитура","href":"/furnitura/"}'></include></li>
             </ul>
           </div>
         </section>
@@ -163,10 +165,10 @@
             </div>
             <ul class="services__grid">
               <li>
-                <a href="#" class="service-card">
+                <button type="button" class="service-card" data-popup="#measure">
                   <span class="service-card__media"><img class="service-card__icon" src="/img/home/service-measure-2026.svg" alt="" loading="lazy"></span>
                   <span class="service-card__name">Замер</span>
-                </a>
+                </button>
               </li>
               <li>
                 <a href="#" class="service-card">
@@ -189,10 +191,27 @@
             </ul>
           </div>
         </section>
+        <section class="tv" aria-labelledby="tv-title">
+          <div class="tv__container">
+            <div class="tv__head section-head">
+              <h2 class="section-title" id="tv-title">Наш TV</h2>
+            </div>
+            <div class="tv__slider splide" aria-label="Наш TV" data-gallery="items">
+              <div class="splide__track">
+                <ul class="splide__list">
+                  <li class="splide__slide"><include src="src/html/_tv-card.html" locals='{"title":"Как выбрать межкомнатную дверь: 5 ошибок при замере проёма","img":"/img/home/news-01.png","width":160,"height":125,"date":"2025-10-12","dateText":"12 октября 2025","duration":"6 мин","video":""}'></include></li>
+                  <li class="splide__slide"><include src="src/html/_tv-card.html" locals='{"title":"Как устанавливают межкомнатную дверь: этапы монтажа","img":"/img/home/news-02.png","width":160,"height":217,"date":"2025-11-03","dateText":"3 ноября 2025","duration":"8 мин","video":""}'></include></li>
+                  <li class="splide__slide"><include src="src/html/_tv-card.html" locals='{"title":"Входная дверь в квартиру: на что смотреть при выборе","img":"/img/home/tv-entrance.png","width":232,"height":233,"date":"2025-11-20","dateText":"20 ноября 2025","duration":"7 мин","video":""}'></include></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
         <section class="shops">
           <div class="shops__container">
             <div class="shops__head section-head">
-              <h2 class="section-title">Адреса магазинов</h2>
+              <h2 class="section-title"><span class="home-section__full">Адреса магазинов</span><span class="home-section__short">Магазины</span></h2>
+              <a href="/contacts/" class="shops__map-link section-head__link">На карте</a>
             </div>
             <div class="shops__body">
               <div class="shops__map-panel">
@@ -200,30 +219,9 @@
                 <a class="shops__attribution" href="https://yandex.ru/legal/maps_termsofuse/?lang=ru" target="_blank" rel="noopener">© Яндекс · Условия использования</a>
               </div>
               <ul class="shops__list">
-              <li>
-                <article class="shop-card">
-                  <h3 class="shop-card__name"><svg viewBox="0 0 17 21" aria-hidden="true"><path fill="currentColor" d="M7.57045 0.0494181C3.0686 0.529661 -0.338211 4.79181 0.0268044 9.29408C0.513491 15.117 5.98872 19.4992 7.87463 20.8199C8.23964 21.06 8.72633 21.06 9.09134 20.8199C11.0381 19.3192 17 14.2766 17 8.39363C17 3.47114 12.6807 -0.490855 7.57045 0.0494181ZM8.48298 11.6953C6.59707 11.6953 5.13701 10.1945 5.13701 8.39363C5.13701 6.53269 6.65791 5.09196 8.48298 5.09196C10.3081 5.09196 11.829 6.59272 11.829 8.39363C11.829 10.1945 10.3081 11.6953 8.48298 11.6953Z"/></svg><span>Фирменный магазин Белорусские двери</span></h3>
-                  <p class="shop-card__address">г. Москва, ул. Волгоградский проспект, д. 32, корп. 25, ТЦ &quot;Квадратный Метр&quot;, 2 этаж, пав. 3</p>
-                  <p class="shop-card__hours">Режим работы: c 10:00 до 20:00</p>
-                  <a href="#" class="shop-card__more">Подробнее</a>
-                </article>
-              </li>
-              <li>
-                <article class="shop-card">
-                  <h3 class="shop-card__name"><svg viewBox="0 0 17 21" aria-hidden="true"><path fill="currentColor" d="M7.57045 0.0494181C3.0686 0.529661 -0.338211 4.79181 0.0268044 9.29408C0.513491 15.117 5.98872 19.4992 7.87463 20.8199C8.23964 21.06 8.72633 21.06 9.09134 20.8199C11.0381 19.3192 17 14.2766 17 8.39363C17 3.47114 12.6807 -0.490855 7.57045 0.0494181ZM8.48298 11.6953C6.59707 11.6953 5.13701 10.1945 5.13701 8.39363C5.13701 6.53269 6.65791 5.09196 8.48298 5.09196C10.3081 5.09196 11.829 6.59272 11.829 8.39363C11.829 10.1945 10.3081 11.6953 8.48298 11.6953Z"/></svg><span>Фирменный магазин Ульяновские Двери</span></h3>
-                  <p class="shop-card__address">г. Москва, ул. Волгоградский проспект, д. 32, корп. 25, ТЦ &quot;Квадратный Метр&quot;, 2 этаж, пав. 4, 5</p>
-                  <p class="shop-card__hours">Режим работы: c 10:00 до 20:00</p>
-                  <a href="#" class="shop-card__more">Подробнее</a>
-                </article>
-              </li>
-              <li>
-                <article class="shop-card">
-                  <h3 class="shop-card__name"><svg viewBox="0 0 17 21" aria-hidden="true"><path fill="currentColor" d="M7.57045 0.0494181C3.0686 0.529661 -0.338211 4.79181 0.0268044 9.29408C0.513491 15.117 5.98872 19.4992 7.87463 20.8199C8.23964 21.06 8.72633 21.06 9.09134 20.8199C11.0381 19.3192 17 14.2766 17 8.39363C17 3.47114 12.6807 -0.490855 7.57045 0.0494181ZM8.48298 11.6953C6.59707 11.6953 5.13701 10.1945 5.13701 8.39363C5.13701 6.53269 6.65791 5.09196 8.48298 5.09196C10.3081 5.09196 11.829 6.59272 11.829 8.39363C11.829 10.1945 10.3081 11.6953 8.48298 11.6953Z"/></svg><span>Фирменный магазин фабрики Оникс</span></h3>
-                  <p class="shop-card__address">г. Раменское, Донинское шоссе, д. 20, ТВЦ &quot;Радуга&quot;, Гипермаркет товаров для ремонта &quot;Уютный Дом&quot;, пав. Б-3</p>
-                  <p class="shop-card__hours">Режим работы: c 09:00 до 19:00</p>
-                  <a href="#" class="shop-card__more">Подробнее</a>
-                </article>
-              </li>
+                <li><include src="src/html/_shop-card.html" locals='{"short":"Белорусские двери","name":"Фирменный магазин Белорусские двери","address":"г. Москва, ул. Волгоградский проспект, д. 32, корп. 25, ТЦ «Квадратный Метр», 2 этаж, пав. 3","mobileAddress":"Волгоградский пр., 32, к. 25, пав. 3","hours":"с 10:00 до 20:00","mobileHours":"10–20","href":"/contacts/firmennyj-magazin-belorusskie-dveri/"}'></include></li>
+                <li><include src="src/html/_shop-card.html" locals='{"short":"Ульяновские двери","name":"Фирменный магазин Ульяновские Двери","address":"г. Москва, ул. Волгоградский проспект, д. 32, корп. 25, ТЦ «Квадратный Метр», 2 этаж, пав. 4, 5","mobileAddress":"Волгоградский пр., 32, к. 25, пав. 4–5","hours":"с 10:00 до 20:00","mobileHours":"10–20","href":"/contacts/firmennyj-magazin-ulyanovskie-dveri/"}'></include></li>
+                <li><include src="src/html/_shop-card.html" locals='{"short":"Фабрика Оникс","name":"Фирменный магазин фабрики Оникс","address":"г. Раменское, Донинское шоссе, д. 20, ТВЦ «Радуга», Гипермаркет товаров для ремонта «Уютный Дом», пав. Б-3","mobileAddress":"Раменское, Донинское ш., 20, пав. Б‑3","hours":"с 09:00 до 19:00","mobileHours":"9–19","href":"/contacts/firmennyj-magazin-fabriki-oniks/"}'></include></li>
               </ul>
             </div>
             <script type="application/json" id="shops-data">[{"id":"belorusskie","name":"Фирменный магазин Белорусские двери","address":"г. Москва, ул. Волгоградский проспект, д. 32, корп. 25, ТЦ \"Квадратный Метр\", 2 этаж, пав. 3","hours":"c 10:00 до 20:00","coords":[37.697432499999984,55.72079806900604],"icon":"/templates/rf-dveri.ru/images/GeoGreenIconForMap.svg","phones":["+7 (495) 532-49-41","+7 (495) 532-19-39"],"email":"rf-dveri@yandex.ru"},{"id":"ulyanovskie","name":"Фирменный магазин Ульяновские Двери","address":"г. Москва, ул. Волгоградский проспект, д. 32, корп. 25, ТЦ \"Квадратный Метр\", 2 этаж, пав. 4, 5","hours":"c 10:00 до 20:00","coords":[37.697432499999984,55.72079806900604],"icon":"/templates/rf-dveri.ru/images/GeoRedIconForMap.svg","phones":["+7 (495) 532-49-41","+7 (495) 532-19-39"],"email":"rf-dveri@yandex.ru"},{"id":"oniks","name":"Фирменный магазин фабрики Оникс","address":"г. Раменское, Донинское шоссе, д. 20, ТВЦ \"Радуга\", Гипермаркет товаров для ремонта \"Уютный Дом\", пав. Б-3","hours":"c 09:00 до 19:00","coords":[38.25347149999988,55.58945206914478],"icon":"/templates/rf-dveri.ru/images/GeoRedIconForMap.svg","phones":["+7 (495) 532-49-41","+7 (495) 532-19-39"],"email":"rf-dveri@yandex.ru"},{"id":"sklad","name":"Склад дверей","address":"г. Лыткарино, ул. Тураевское шоссе д. 13А","hours":"c 10:00 до 18:00","coords":[37.955689,55.559043],"icon":"/templates/rf-dveri.ru/images/GeoGreenIconForMap.svg","phones":["+7 (495) 532-49-41","+7 (495) 532-19-39"],"email":"rf-dveri@yandex.ru"}]</script>
@@ -445,6 +443,7 @@
             </div>
           </div>
         </section>
+        <div class="home-mobile-news"></div>
         <section class="makers">
           <div class="makers__container">
             <div class="makers__head section-head">
@@ -531,7 +530,7 @@
             </div>
           </div>
         </section>
-        <section class="news">
+        <section class="news" data-da=".home-mobile-news,767.98,first">
           <div class="news__container">
             <div class="news__head section-head">
               <h2 class="section-title">Новости</h2>
@@ -595,6 +594,8 @@
       <include src="src/html/_mobile-nav.html"></include>
 		</div>
     <include src="src/html/_contact-popup.html"></include>
+    <include src="src/html/_measure-popup.html"></include>
+    <include src="src/html/_city-popup.html"></include>
     <include src="src/html/_product-popups.html"></include>
     <include src="src/html/_js.html"></include>
     <script type="module" src="/src/js/pages/home-preview.js"></script>
