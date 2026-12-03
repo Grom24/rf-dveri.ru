@@ -123,6 +123,7 @@ body {
 @include meta.load-css("contact-popup");
 @include meta.load-css("city-popup");
 @include meta.load-css("product-popup");
+@include meta.load-css("cookie-banner");
 
 // Подключение стилей отдельных страниц
 @include meta.load-css("home");

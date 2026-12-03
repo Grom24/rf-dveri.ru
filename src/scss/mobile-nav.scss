@@ -6,6 +6,10 @@ $bpMobile: toEm(variables.$mobile);
 // Высота панели: линия 1 + отступы 2 + пункт 60 + отступ 2
 $navHeight: 65;
 
+@media (max-width: $bpMobile) {
+  :root { --mobile-nav-offset: calc(#{toRem($navHeight)} + env(safe-area-inset-bottom)); }
+}
+
 //====================================================================================================
 // Нижняя мобильная навигация: 5 пунктов, закреплена у нижнего края экрана
 //====================================================================================================
@@ -74,6 +78,6 @@ $navHeight: 65;
 // Место под панель внизу страницы, чтобы она не перекрывала подвал
 .wrapper {
   @media (max-width: $bpMobile) {
-    padding-bottom: calc(toRem($navHeight) + env(safe-area-inset-bottom));
+    padding-bottom: var(--mobile-nav-offset);
   }
 }

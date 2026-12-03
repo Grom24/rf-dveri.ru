@@ -3,6 +3,8 @@
  * Данные магазинов берутся из <script type="application/json" id="shops-data">, координаты в формате [долгота, широта]
  */
 
+import {hasOptionalCookieConsent} from './cookie-consent.js';
+
 // Отступы карты от меток при подгонке под bounds, px: [сверху, справа, снизу, слева]
 const BOUNDS_MARGIN = [60, 40, 30, 40];
 // Отступы при открытом балуне: метки опускаются вниз, чтобы над ними поместился балун
@@ -82,8 +84,7 @@ function createMarkerElement(shop, shifted) {
 /**
  * Запускает карту магазинов с метками и балунами
  */
-async function initShopsMap() {
-  const container = document.getElementById('shops-map');
+async function initShopsMap(container) {
   const dataEl = document.getElementById('shops-data');
   if (!container || !dataEl || typeof ymaps3 === 'undefined') return;
 
@@ -175,4 +176,33 @@ async function initShopsMap() {
   });
 }
 
-initShopsMap();
+function connectShopsMap() {
+  const container = document.querySelector('#shops-map[data-map-src]');
+  if (!container) return;
+
+  let script;
+  function syncMap() {
+    if (!hasOptionalCookieConsent()) {
+      // Перезагрузка останавливает запросы уже подключённого API.
+      if (script) window.location.reload();
+      return;
+    }
+    if (script) return;
+
+    script = document.createElement('script');
+    script.src = container.dataset.mapSrc;
+    script.addEventListener('load', () => {
+      if (hasOptionalCookieConsent()) initShopsMap(container).catch(() => {});
+    }, {once: true});
+    script.addEventListener('error', () => {
+      script.remove();
+      script = null;
+    }, {once: true});
+    document.head.append(script);
+  }
+
+  window.addEventListener('cookieconsentchange', syncMap);
+  syncMap();
+}
+
+connectShopsMap();

@@ -169,6 +169,15 @@ $bpMobile: toEm(variables.$mobile);
   }
   &__phones a:hover, &__links :is(a, button):hover, &__legal a:hover { color: var(--brand-dark-color); }
 
+  &__cookie-settings {
+    min-height: toRem(24);
+    text-decoration: underline;
+    text-underline-offset: toRem(2);
+
+    &:hover { color: var(--brand-dark-color); }
+    &:focus-visible { outline: toRem(2) solid var(--brand-dark-color); }
+  }
+
   &__hours-mobile,
   &__mobile-menu,
   &__mobile-copyright,
