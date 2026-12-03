@@ -496,7 +496,8 @@ export function showMore() {
 		function getHeight(showMoreBlock, showMoreContent) {
 			let hiddenHeight = 0;
 			const showMoreType = showMoreBlock.dataset.showmore ? showMoreBlock.dataset.showmore : 'size';
-			const rowGap = parseFloat(getComputedStyle(showMoreContent).rowGap) ? parseFloat(getComputedStyle(showMoreContent).rowGap) : 0;
+			const contentStyle = getComputedStyle(showMoreContent);
+			const rowGap = parseFloat(contentStyle.rowGap) || 0;
 			if (showMoreType === 'items') {
 				let showMoreTypeValue = getShowMoreTypeValueItems(showMoreContent);
         console.log(showMoreTypeValue);
@@ -512,8 +513,8 @@ export function showMore() {
 				}
 				rowGap ? hiddenHeight += (showMoreTypeValue - 1) * rowGap : null;
 			} else {
-				const showMoreTypeValue = showMoreContent.dataset.showmoreContent ? showMoreContent.dataset.showmoreContent : 150;
-				hiddenHeight = showMoreTypeValue;
+				const responsiveHeight = parseFloat(contentStyle.getPropertyValue('--showmore-height-px'));
+				hiddenHeight = Number.isNaN(responsiveHeight) ? (showMoreContent.dataset.showmoreContent || 150) : responsiveHeight;
 			}
 			return hiddenHeight;
 		}
@@ -555,7 +556,9 @@ export function showMore() {
 				parentHidden = showMoreContent.closest(`[hidden]`);
 				parentHidden.hidden = false;
 			}
-			let originalHeight = showMoreContent.offsetHeight;
+			let originalHeight = getComputedStyle(showMoreContent).getPropertyValue('--showmore-height-px')
+				? showMoreContent.scrollHeight
+				: showMoreContent.offsetHeight;
 			parentHidden ? parentHidden.hidden = true : null;
 			showMoreContent.style.height = `${hiddenHeight}px`;
 			return originalHeight;

@@ -62,9 +62,9 @@
               <h2 class="section-title">Хиты продаж</h2>
               <a href="#" class="section-head__link link-more link-more--arrow">Все хиты продаж</a>
             </div>
-            <!-- Ряды по 6 карточек; на телефонах каждый ряд — слайдер -->
+            <!-- На мобильном все товары идут в одной карусели -->
             <div class="product-rows">
-              <div class="product-rows__row splide" aria-label="Хиты продаж: межкомнатные двери">
+              <div class="product-rows__row splide" aria-label="Хиты продаж">
                 <div class="splide__track">
                   <ul class="splide__list">
                     <li class="splide__slide"><include src="src/html/_product-card-new.html" locals='{"img": "/img/home/door-v1-pg.png", "name": "Межкомнатная дверь В-1 ПГ (Белая эмаль)", "price": "4 950", "oldPrice": "6 600", "href": "#", "chip": "−25 %", "chipClass": "", "stock": "В наличии"}'></include></li>
@@ -73,12 +73,6 @@
                     <li class="splide__slide"><include src="src/html/_product-card-new.html" locals='{"img": "/img/home/door-v1-pg.png", "name": "Межкомнатная дверь В-5 ПО (Белая эмаль)", "price": "5 450", "oldPrice": "", "href": "#", "chip": "Хит", "chipClass": "product-card__chip--hit", "stock": "В наличии"}'></include></li>
                     <li class="splide__slide"><include src="src/html/_product-card-new.html" locals='{"img": "/img/home/door-v1-pg.png", "name": "Межкомнатная дверь В-7 ПГ (Белая эмаль)", "price": "4 700", "oldPrice": "5 500", "href": "#", "chip": "−15 %", "chipClass": "", "stock": "В наличии"}'></include></li>
                     <li class="splide__slide"><include src="src/html/_product-card-new.html" locals='{"img": "/img/home/door-v1-pg.png", "name": "Межкомнатная дверь В-9 ПО (Капучино)", "price": "6 200", "oldPrice": "", "href": "#", "chip": "Хит", "chipClass": "product-card__chip--hit", "stock": "В наличии"}'></include></li>
-                  </ul>
-                </div>
-              </div>
-              <div class="product-rows__row splide" aria-label="Хиты продаж: входные двери">
-                <div class="splide__track">
-                  <ul class="splide__list">
                     <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-01.jpg", "name": "Флагман М 2 Lana (Бетон графит/Синий)", "price": "57 950", "href": "#", "oldPrice": "", "chip": "Хит", "chipClass": "product-card__chip--hit", "stock": "В наличии"}'></include></li>
                     <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-02.jpg", "name": "Флагман М 2 (Бетон графит/Зеркало 1001 Maxi)", "price": "117 490", "href": "#", "oldPrice": "", "chip": "Хит", "chipClass": "product-card__chip--hit", "stock": "В наличии"}'></include></li>
                     <li class="splide__slide"><include src="src/html/_product-card-wide.html" locals='{"img": "/img/home/entrance-03.jpg", "name": "Флагман Домино Light 2125 (Бетон черный/Капучино велюр)", "price": "112 670", "href": "#", "oldPrice": "", "chip": "", "chipClass": "", "stock": "В наличии"}'></include></li>
@@ -163,8 +157,9 @@
         </section>
         <section class="services">
           <div class="services__container">
-            <div class="section-head">
+            <div class="services__head section-head">
               <h2 class="section-title">Услуги</h2>
+              <a href="/services/" class="services__all section-head__link link-more link-more--arrow" aria-label="Все услуги">Все</a>
             </div>
             <ul class="services__grid">
               <li>
@@ -236,31 +231,18 @@
         </section>
         <section class="reviews">
           <div class="reviews__container">
-            <div class="section-head section-head--row">
-              <h2 class="section-title">Отзывы покупателей</h2>
-              <a href="#" class="section-head__link link-more link-more--arrow">Все отзывы</a>
+            <div class="reviews__head section-head section-head--row">
+              <h2 class="section-title"><span class="home-section__full">Отзывы покупателей</span><span class="home-section__short">Отзывы</span></h2>
+              <a href="/about/otzyvy/" class="section-head__link link-more link-more--arrow" aria-label="Все отзывы"><span class="home-section__full">Все отзывы</span><span class="home-section__short">Все</span></a>
+            </div>
+            <div class="reviews__rating">
+              <strong aria-label="Оценка 4,9 из 5">4,9</strong>
+              <span class="reviews__rating-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <a href="https://yandex.ru/maps/org/rf_dveri/216047915791/reviews/" target="_blank" rel="noopener">208 отзывов на Яндекс Картах</a>
             </div>
             <div class="reviews__slider splide" aria-label="Отзывы покупателей">
               <div class="splide__track">
                 <ul class="splide__list">
-                  <li class="splide__slide">
-                    <article class="review-card">
-                      <div class="review-card__head">
-                        <span class="review-card__avatar" aria-hidden="true">А</span>
-                        <div class="review-card__author">
-                          <p class="review-card__name">Александр М.</p>
-                          <p class="review-card__date">Октябрь 2025</p>
-                        </div>
-                        <span class="review-card__stars" role="img" aria-label="Оценка 5 из 5"><i></i><i></i><i></i><i></i><i></i></span>
-                      </div>
-                      <div data-showmore="size" class="review-card__text">
-                        <p data-showmore-content="155">Заказывали межкомнатные двери для всей квартиры после капитального ремонта. Сначала приехали в салон просто посмотреть образцы, потому что по фотографиям было сложно понять оттенок покрытия и фактуру. Менеджер подробно показал несколько вариантов, объяснил разницу между моделями и помог подобрать ручки и петли под наш интерьер. Особенно понравилось, что можно было спокойно сравнить двери и всё обсудить без спешки. После консультации договорились о замере. Специалист приехал в назначенное время, проверил каждый проём и заранее предупредил, где понадобятся доборы. В заказе отдельно расписали полотна, коробки, наличники и фурнитуру, поэтому итоговая комплектация была понятна сразу. Доставку согласовали заранее, водитель позвонил перед приездом. Все детали привезли в целой упаковке, дали время проверить цвет и количество. Установка заняла один день: мастера аккуратно подогнали наличники, отрегулировали петли и проверили замки. Двери открываются легко, ничего не задевает пол, зазоры ровные. После монтажа показали, как ухаживать за покрытием, и убрали упаковку. Пользуемся уже несколько месяцев, всё работает так же хорошо, как в первый день. Спасибо сотрудникам салона и монтажной бригаде за внимательное отношение и аккуратную работу!</p>
-                        <button hidden data-showmore-button type="button" class="review-card__more">
-                          <span>Показать еще</span><span>Скрыть</span>
-                        </button>
-                      </div>
-                    </article>
-                  </li>
                   <li class="splide__slide">
                     <article class="review-card">
                       <div class="review-card__head">
@@ -273,6 +255,24 @@
                       </div>
                       <div data-showmore="size" class="review-card__text">
                         <p data-showmore-content="155">Довольна всем от и до! Менеджер проконсультировал по ассортименту, помог определиться с выбором. Качеством дверей также довольна. Привезли, установили в срок.</p>
+                        <button hidden data-showmore-button type="button" class="review-card__more">
+                          <span>Показать еще</span><span>Скрыть</span>
+                        </button>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="splide__slide">
+                    <article class="review-card">
+                      <div class="review-card__head">
+                        <span class="review-card__avatar" aria-hidden="true">А</span>
+                        <div class="review-card__author">
+                          <p class="review-card__name">Александр М.</p>
+                          <p class="review-card__date">Октябрь 2025</p>
+                        </div>
+                        <span class="review-card__stars" role="img" aria-label="Оценка 5 из 5"><i></i><i></i><i></i><i></i><i></i></span>
+                      </div>
+                      <div data-showmore="size" class="review-card__text">
+                        <p data-showmore-content="155">Заказывали межкомнатные двери для всей квартиры после капитального ремонта. Сначала приехали в салон просто посмотреть образцы, потому что по фотографиям было сложно понять оттенок покрытия и фактуру. Менеджер подробно показал несколько вариантов, объяснил разницу между моделями и помог подобрать ручки и петли под наш интерьер. Особенно понравилось, что можно было спокойно сравнить двери и всё обсудить без спешки. После консультации договорились о замере. Специалист приехал в назначенное время, проверил каждый проём и заранее предупредил, где понадобятся доборы. В заказе отдельно расписали полотна, коробки, наличники и фурнитуру, поэтому итоговая комплектация была понятна сразу. Доставку согласовали заранее, водитель позвонил перед приездом. Все детали привезли в целой упаковке, дали время проверить цвет и количество. Установка заняла один день: мастера аккуратно подогнали наличники, отрегулировали петли и проверили замки. Двери открываются легко, ничего не задевает пол, зазоры ровные. После монтажа показали, как ухаживать за покрытием, и убрали упаковку. Пользуемся уже несколько месяцев, всё работает так же хорошо, как в первый день. Спасибо сотрудникам салона и монтажной бригаде за внимательное отношение и аккуратную работу!</p>
                         <button hidden data-showmore-button type="button" class="review-card__more">
                           <span>Показать еще</span><span>Скрыть</span>
                         </button>
@@ -448,68 +448,80 @@
         <section class="makers">
           <div class="makers__container">
             <div class="makers__head section-head">
-              <h2 class="section-title">Производители дверей</h2>
-              <a href="#" class="section-head__link link-more link-more--arrow">Все производители</a>
+              <h2 class="section-title"><span class="home-section__full">Производители дверей</span><span class="home-section__short">Производители</span></h2>
+              <a href="/fabriki/" class="section-head__link link-more link-more--arrow" aria-label="Все производители"><span class="home-section__full">Все производители</span><span class="home-section__short">Все</span></a>
             </div>
             <div class="makers__slider splide" aria-label="Производители дверей">
               <div class="splide__track">
                 <ul class="splide__list">
-                  <li class="splide__slide makers__column">
-                      <a href="#" class="maker-card">
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
                         <span class="maker-card__logo"><img src="/img/home/maker-01.png" alt="" loading="lazy"></span>
                         <span class="maker-card__name">Владимирские</span>
                       </a>
-                      <a href="#" class="maker-card">
+                  </li>
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
+                        <span class="maker-card__logo"><img src="/img/home/maker-02.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__name">Ульяновские</span>
+                      </a>
+                  </li>
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
+                        <span class="maker-card__logo"><img src="/img/home/maker-03.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__name">Белорусские</span>
+                      </a>
+                  </li>
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
+                        <span class="maker-card__logo"><img src="/img/home/maker-04.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__name">Albero</span>
+                      </a>
+                  </li>
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
+                        <span class="maker-card__logo"><img src="/img/home/maker-05.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__name">Profilo Porte</span>
+                      </a>
+                  </li>
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
+                        <span class="maker-card__logo"><img src="/img/home/maker-06.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__name">Верда</span>
+                      </a>
+                  </li>
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
                         <span class="maker-card__logo"><img src="/img/home/maker-07.png" alt="" loading="lazy"></span>
                         <span class="maker-card__name">El'Porta</span>
                       </a>
                   </li>
-                  <li class="splide__slide makers__column">
-                      <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-02.png" alt="" loading="lazy"></span>
-                        <span class="maker-card__name">Ульяновские</span>
-                      </a>
-                      <a href="#" class="maker-card">
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
                         <span class="maker-card__logo"><img src="/img/home/maker-08.png" alt="" loading="lazy"></span>
                         <span class="maker-card__name">Ковровские</span>
                       </a>
                   </li>
-                  <li class="splide__slide makers__column">
-                      <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-03.png" alt="" loading="lazy"></span>
-                        <span class="maker-card__name">Белорусские</span>
-                      </a>
-                      <a href="#" class="maker-card">
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
                         <span class="maker-card__logo"><img src="/img/home/maker-09.png" alt="" loading="lazy"></span>
                         <span class="maker-card__name">Мариам</span>
                       </a>
                   </li>
-                  <li class="splide__slide makers__column">
-                      <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-04.png" alt="" loading="lazy"></span>
-                        <span class="maker-card__name">Albero</span>
-                      </a>
-                      <a href="#" class="maker-card">
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
                         <span class="maker-card__logo"><img src="/img/home/maker-10.png" alt="" loading="lazy"></span>
                         <span class="maker-card__name">Оникс</span>
                       </a>
                   </li>
-                  <li class="splide__slide makers__column">
-                      <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-05.png" alt="" loading="lazy"></span>
-                        <span class="maker-card__name">Profilo Porte</span>
-                      </a>
-                      <a href="#" class="maker-card">
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
                         <span class="maker-card__logo"><img src="/img/home/maker-11.png" alt="" loading="lazy"></span>
                         <span class="maker-card__name">Акма</span>
                       </a>
                   </li>
-                  <li class="splide__slide makers__column">
-                      <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-06.png" alt="" loading="lazy"></span>
-                        <span class="maker-card__name">Верда</span>
-                      </a>
-                      <a href="#" class="maker-card">
+                  <li class="splide__slide">
+                    <a href="#" class="maker-card">
                         <span class="maker-card__logo"><img src="/img/home/maker-12.png" alt="" loading="lazy"></span>
                         <span class="maker-card__name">Kapelli</span>
                       </a>
@@ -523,40 +535,44 @@
           <div class="news__container">
             <div class="news__head section-head">
               <h2 class="section-title">Новости</h2>
-              <a href="#" class="news__all section-head__link link-more link-more--arrow">Все новости</a>
+              <a href="/about/novosti/" class="news__all section-head__link link-more link-more--arrow" aria-label="Все новости"><span class="home-section__full">Все новости</span><span class="home-section__short">Все</span></a>
             </div>
-            <ul class="news__list">
-              <li>
-                <article class="news-card">
-                  <img class="news-card__image" src="/img/home/news-01.png" alt="" width="160" height="125" loading="lazy">
-                  <div class="news-card__info">
-                    <time class="news-card__date" datetime="2026-01-08">08.01.2026</time>
-                    <h3 class="news-card__title"><a href="#" class="news-card__link">Новинки сезона: входные двери с терморазрывом</a></h3>
-                    <p class="news-card__text">Приём заказов на входные двери с терморазрывом для загородных домов открыт: модели для улицы без промерзания и конденсата.</p>
-                  </div>
-                </article>
-              </li>
-              <li>
-                <article class="news-card">
-                  <img class="news-card__image" src="/img/home/news-02.png" alt="" width="160" height="217" loading="lazy">
-                  <div class="news-card__info">
-                    <time class="news-card__date" datetime="2025-12-24">24.12.2025</time>
-                    <h3 class="news-card__title"><a href="#" class="news-card__link">Новая модель скрытой двери Invisible</a></h3>
-                    <p class="news-card__text">Открыт приём заказов на скрытые полотна серии Invisible с чёрной алюминиевой кромкой с четырёх сторон.</p>
-                  </div>
-                </article>
-              </li>
-              <li>
-                <article class="news-card">
-                  <img class="news-card__image" src="/img/home/news-01.png" alt="" width="160" height="125" loading="lazy">
-                  <div class="news-card__info">
-                    <time class="news-card__date" datetime="2025-12-10">10.12.2025</time>
-                    <h3 class="news-card__title"><a href="#" class="news-card__link">Двери в эмали: 20 новых оттенков по RAL</a></h3>
-                    <p class="news-card__text">Расширили палитру эмалей: 20 новых цветов по каталогу RAL, срок изготовления от 15 рабочих дней.</p>
-                  </div>
-                </article>
-              </li>
-            </ul>
+            <div class="news__slider splide" aria-label="Новости">
+              <div class="splide__track">
+                <ul class="news__list splide__list">
+                  <li class="splide__slide">
+                    <article class="news-card">
+                      <img class="news-card__image" src="/img/home/news-01.png" alt="" width="160" height="125" loading="lazy">
+                      <div class="news-card__info">
+                        <time class="news-card__date" datetime="2026-01-08"><span class="home-section__full">08.01.2026</span><span class="home-section__short">8 января 2026</span></time>
+                        <h3 class="news-card__title"><a href="#" class="news-card__link">Новинки сезона: входные двери с терморазрывом</a></h3>
+                        <p class="news-card__text">Приём заказов на входные двери с терморазрывом для загородных домов открыт: модели для улицы без промерзания и конденсата.</p>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="splide__slide">
+                    <article class="news-card">
+                      <img class="news-card__image" src="/img/home/news-02.png" alt="" width="160" height="217" loading="lazy">
+                      <div class="news-card__info">
+                        <time class="news-card__date" datetime="2025-12-24"><span class="home-section__full">24.12.2025</span><span class="home-section__short">24 декабря 2025</span></time>
+                        <h3 class="news-card__title"><a href="#" class="news-card__link">Новая модель скрытой двери Invisible</a></h3>
+                        <p class="news-card__text">Открыт приём заказов на скрытые полотна серии Invisible с чёрной алюминиевой кромкой с четырёх сторон.</p>
+                      </div>
+                    </article>
+                  </li>
+                  <li class="splide__slide">
+                    <article class="news-card">
+                      <img class="news-card__image" src="/img/home/news-01.png" alt="" width="160" height="125" loading="lazy">
+                      <div class="news-card__info">
+                        <time class="news-card__date" datetime="2025-12-10"><span class="home-section__full">10.12.2025</span><span class="home-section__short">10 декабря 2025</span></time>
+                        <h3 class="news-card__title"><a href="#" class="news-card__link">Двери в эмали: 20 новых оттенков по RAL</a></h3>
+                        <p class="news-card__text">Расширили палитру эмалей: 20 новых цветов по каталогу RAL, срок изготовления от 15 рабочих дней.</p>
+                      </div>
+                    </article>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </section>
         <section class="store-info">

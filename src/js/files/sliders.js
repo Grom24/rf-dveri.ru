@@ -116,26 +116,46 @@ function initTvSlider() {
   }).mount();
 }
 
-/**
- * Запускает слайдер «Производители дверей»: слайд — колонка из 2 карточек, 6 колонок вплоть до 768,
- * на телефонах 3, ниже 520 — 2
- */
+/** На мобильном логотипы идут в одну ленту, на десктопе — в сетку. */
 function initMakersSlider() {
   const slider = document.querySelector('.makers__slider');
   if (!slider) return;
 
   new Splide(slider, {
+    mediaQuery: 'min',
     type: 'slide',
-    perPage: 6,
-    gap: '1.25rem',
-    padding: '0.75rem',
+    fixedWidth: '7.5rem',
+    gap: '0.5rem',
+    focus: 0,
+    omitEnd: true,
     arrows: false,
     pagination: true,
     classes: PRODUCT_PAGINATION_CLASSES,
     i18n: SPLIDE_I18N_RU,
     breakpoints: {
-      767.98: { perPage: 3, gap: '0.75rem' },
-      519.98: { perPage: 2 },
+      768: { destroy: true },
+    },
+  }).mount();
+}
+
+/** На мобильном новости прокручиваются в одну строку. */
+function initNewsSlider() {
+  const slider = document.querySelector('.news__slider');
+  if (!slider) return;
+
+  new Splide(slider, {
+    mediaQuery: 'min',
+    type: 'slide',
+    perPage: 1,
+    padding: { right: '2.75rem' },
+    gap: '0.75rem',
+    arrows: false,
+    pagination: true,
+    classes: PRODUCT_PAGINATION_CLASSES,
+    i18n: SPLIDE_I18N_RU,
+    breakpoints: {
+      520: { perPage: 2 },
+      768: { destroy: true },
     },
   }).mount();
 }
@@ -156,7 +176,7 @@ function initReviewsSlider() {
     classes: PRODUCT_PAGINATION_CLASSES,
     i18n: SPLIDE_I18N_RU,
     breakpoints: {
-      767.98: { perPage: 2, gap: '0.75rem' },
+      767.98: { perPage: 2, gap: '0.75rem', padding: { right: '2rem' } },
       519.98: { perPage: 1 },
     },
   }).mount();
@@ -172,6 +192,7 @@ function initSliders() {
   initTvSlider();
   initReviewsSlider();
   initMakersSlider();
+  initNewsSlider();
 }
 
 window.addEventListener("load", function (e) {

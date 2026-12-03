@@ -9,6 +9,8 @@ $bpMobile: toEm(variables.$mobile);
 // Hero: слайдер акций под шапкой
 //====================================================================================================
 .page--home {
+  .home-section__short { display: none; }
+
   .section-head {
     flex-direction: row;
     align-items: center;
@@ -50,7 +52,12 @@ $bpMobile: toEm(variables.$mobile);
     }
   }
 
+  .services__head .services__all { display: none; }
+
   @media (max-width: $bpMobile) {
+    .home-section__full { display: none; }
+    .home-section__short { display: inline; }
+
     .section-head {
       flex-wrap: wrap;
       gap: toRem(4) toRem(16);
@@ -70,6 +77,20 @@ $bpMobile: toEm(variables.$mobile);
       font-size: toRem(14);
       line-height: toRem(20);
     }
+
+    :is(.reviews__head, .services__head, .news__head, .makers__head) {
+      margin-bottom: toRem(12);
+
+      .section-title { flex: 1 1 auto; }
+
+      .section-head__link {
+        min-height: toRem(44);
+        margin-block: toRem(-6);
+        font-weight: 400;
+      }
+    }
+
+    .services__head .services__all { display: inline-flex; }
   }
 }
 
@@ -402,12 +423,18 @@ $bpMobile: toEm(variables.$mobile);
   }
 
   @media (max-width: $bpMobile) {
-    gap: toRem(16);
-    min-height: toRem(160);
-    padding: toRem(16) toRem(8);
-    &__media { height: toRem(52); }
-    &__icon { max-height: toRem(52); }
-    &__name { font-size: toRem(14); line-height: toRem(20); }
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: toRem(8);
+    min-height: toRem(56);
+    padding: toRem(8);
+    border: toRem(1) solid var(--line-soft-color);
+    border-radius: toRem(10);
+    box-shadow: none;
+
+    &__media { flex: 0 0 toRem(26); height: toRem(26); }
+    &__icon { max-width: 100%; max-height: 100%; }
+    &__name { font-size: toRem(14); font-weight: 400; line-height: toRem(20); text-align: left; }
   }
 }
 
@@ -727,18 +754,34 @@ $tvWidth: 364;
 }
 
 //====================================================================================================
-// Новости: 3 карточки в ряд с разделителями, уже — по одной в строку
+// Новости: сетка на десктопе, карусель на мобильном.
 //====================================================================================================
 .news {
   @include av("padding-bottom", 40, 24);
 
-  &__list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: toRem(20);
+  &__slider {
+    @media (min-width: toEm(768)) {
+      visibility: visible;
 
-    @media (max-width: toEm(variables.$tablet)) { grid-template-columns: minmax(0, 1fr); }
-    @media (max-width: $bpMobile) { gap: toRem(12); }
+      .splide__track { overflow: visible; }
+
+      .news &.splide:not(.is-active) .news__list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: toRem(20);
+
+        @media (max-width: toEm(variables.$tablet)) { grid-template-columns: minmax(0, 1fr); }
+      }
+    }
+
+    @media (max-width: $bpMobile) {
+      .splide__track {
+        margin-block: toRem(-8);
+        padding-block: toRem(8);
+      }
+
+      .slider-pagination { margin-top: toRem(12); }
+    }
   }
 }
 
@@ -794,10 +837,25 @@ $tvWidth: 364;
     &__image { width: toRem(72); height: toRem(72); }
   }
 
-  @media (max-width: toEm(359.98)) {
-    gap: toRem(12);
-    padding: toRem(12);
-    &__image { width: toRem(64); height: toRem(80); }
+  @media (max-width: $bpMobile) {
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: toRem(12);
+
+    &__image {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+      border-radius: 0;
+    }
+
+    &__info { gap: toRem(4); padding: toRem(10) toRem(12) toRem(12); }
+    &__date { order: 1; }
+    &__title { font-size: toRem(14); line-height: toRem(20); }
+    &__text { display: none; }
   }
 }
 
@@ -805,37 +863,19 @@ $tvWidth: 364;
   @include av("padding-bottom", 40, 24);
 
   &__slider {
-    position: relative;
-    // Место под тени карточек: трек шире контейнера на padding Splide
-    margin: toRem(-12);
+    @media (min-width: toEm(768)) {
+      visibility: visible;
 
-    // Пагинация под лентой: нижний отступ под тени уже не нужен
-    @media (max-width: $bpMobile) {
-      margin-bottom: 0;
-    }
+      .splide__track { overflow: visible; }
 
-    .splide__track {
-      padding-top: toRem(12);
-      padding-bottom: toRem(12);
-    }
-
-    .slider-pagination {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: toRem(-14);
-
-      @media (max-width: $bpMobile) {
-        position: static;
-        margin: 0 toRem(12);
+      .makers &.splide:not(.is-active) .splide__list {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        @include av("gap", 20, 12);
       }
     }
-  }
 
-  &__column {
-    display: flex;
-    flex-direction: column;
-    @include av("gap", 20, 12);
+    .slider-pagination { margin-top: toRem(12); }
   }
 }
 
@@ -868,6 +908,7 @@ $tvWidth: 364;
     flex-shrink: 0;
 
     img {
+      max-width: 100%;
       max-height: 100%;
       object-fit: contain;
       transition: scale 0.3s;
@@ -884,6 +925,26 @@ $tvWidth: 364;
     @include av("font-size", 16, 14);
     @include av("line-height", 24, 20);
   }
+
+  @media (max-width: $bpMobile) {
+    position: relative;
+    justify-content: center;
+    height: toRem(56);
+    padding: toRem(8) toRem(12);
+    border: toRem(1) solid var(--line-soft-color);
+    box-shadow: none;
+
+    &__logo { height: toRem(28); }
+
+    &__name {
+      position: absolute;
+      width: toRem(1);
+      height: toRem(1);
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
 }
 
 //====================================================================================================
@@ -891,6 +952,45 @@ $tvWidth: 364;
 //====================================================================================================
 .reviews {
   @include av("padding-bottom", 40, 24);
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: toRem(6);
+    margin-bottom: toRem(12);
+    color: var(--text-color);
+    line-height: toRem(22);
+
+    a {
+      color: var(--text-secondary-color);
+      font-size: toRem(12);
+      line-height: toRem(16);
+      text-decoration: underline;
+      text-underline-offset: toRem(2);
+
+      &::before { content: "·"; margin-inline-end: toRem(4); }
+    }
+
+    @media (max-width: $bpMobile) {
+      gap: toRem(3);
+      a { text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    }
+  }
+
+  &__rating-stars {
+    display: flex;
+    gap: toRem(3);
+
+    i {
+      width: toRem(14);
+      height: toRem(14);
+      background: url("../img/home/review-star-summary.svg") center no-repeat;
+    }
+
+    @media (max-width: $bpMobile) { gap: toRem(2); }
+  }
 
   &__slider {
     // Место под рамку крайних карточек, чтобы трек её не обрезал
@@ -900,6 +1000,13 @@ $tvWidth: 364;
 
     .slider-pagination {
       margin-top: toRem(12);
+    }
+
+    @media (max-width: $bpMobile) {
+      .splide__track {
+        margin-block: toRem(-8);
+        padding-block: toRem(8);
+      }
     }
   }
 }
@@ -983,6 +1090,47 @@ $tvWidth: 364;
     margin-top: toRem(8);
     color: var(--brand-color);
     text-decoration: underline;
+  }
+
+  @media (max-width: $bpMobile) {
+    gap: toRem(10);
+    min-height: toRem(144);
+    padding: toRem(12);
+    border: 0;
+    border-radius: toRem(12);
+    box-shadow: var(--shadow-card);
+
+    &__head { column-gap: toRem(8); }
+    &__avatar {
+      width: toRem(34);
+      height: toRem(40);
+      background-color: var(--brand-tint-color);
+      color: var(--brand-dark-color);
+    }
+
+    &__author { gap: 0; }
+    &__name { font-size: toRem(14); line-height: toRem(20); }
+    &__date { font-size: toRem(12); line-height: toRem(16); }
+    &__text { font-size: toRem(14); line-height: toRem(20); }
+    &__text [data-showmore-content] { --showmore-height-px: 80; }
+    &__more { margin-top: toRem(4); font-size: toRem(12); }
+
+    &__text:not(._showmore-active) [data-showmore-content]:not(._slide) {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+    }
+
+    &__stars {
+      gap: toRem(2);
+
+      i {
+        width: toRem(13);
+        height: toRem(13);
+        background-image: url("../img/home/review-star-summary.svg");
+      }
+    }
   }
 }
 
