@@ -10,12 +10,6 @@
         <p class="contact-popup__subtitle">Написать</p>
         <ul class="contact-popup__list">
           <li>
-            <a href="#" class="contact-popup__link">
-              <img class="contact-popup__icon" src="/img/contact/chat-2026.svg" alt="" width="32" height="32">
-              <span>Онлайн-чат</span>
-            </a>
-          </li>
-          <li>
             <a href="#" class="contact-popup__link" target="_blank" rel="noopener">
               <img class="contact-popup__icon" src="/img/contact/max.png" alt="" width="32" height="32">
               <span>MAX</span>
@@ -28,15 +22,14 @@
             </a>
           </li>
           <li>
-            <a href="#" class="contact-popup__link">
+            <a href="mailto:rf-dveri@yandex.ru" class="contact-popup__link">
               <img class="contact-popup__icon" src="/img/contact/mail.svg" alt="" width="32" height="32">
               <span>Написать на почту</span>
             </a>
           </li>
         </ul>
 
-        <h3 class="contact-popup__subtitle contact-popup__form-title">Заказать звонок</h3>
-        <include src="src/html/_request-form.html" locals='{"id":"contact","formId":"219","callback":true,"submit":"Заказать звонок"}'></include>
+        <include src="src/html/_request-form.html" locals='{"id":"contact","formId":"219","recipient":"1561835","callback":true,"goal":"SendingTheOrderACallForm","submit":"Заказать звонок"}'></include>
       </div>
     </div>
   </div>

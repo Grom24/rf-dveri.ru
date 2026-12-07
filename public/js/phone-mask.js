@@ -126,4 +126,12 @@
   document.addEventListener('invalid', ({target}) => {
     if (target.matches(selector)) showError(target, target.value ? help : 'Введите номер телефона.');
   }, true);
+
+  document.addEventListener('reset', ({target}) => {
+    target.querySelectorAll(selector).forEach((input) => {
+      values.delete(input);
+      input.setCustomValidity('');
+      showError(input, '');
+    });
+  });
 })();

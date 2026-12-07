@@ -154,14 +154,25 @@ $bpMobile: toEm(variables.$mobile);
     gap: toRem(12);
   }
 
-  &__form-title { margin-bottom: toRem(12); }
+  &__form[hidden] { display: none; }
+
+  &__fields {
+    display: grid;
+    gap: toRem(12);
+    min-inline-size: 0;
+
+    &:disabled .contact-popup__input {
+      background-color: var(--surface-alt-color);
+      opacity: 1;
+    }
+  }
 
   &__field {
     display: grid;
     gap: toRem(6);
     line-height: toRem(20);
 
-    label span { color: var(--offer-color); }
+    label > [aria-hidden="true"] { color: var(--offer-color); }
   }
 
   &__input {
@@ -208,20 +219,33 @@ $bpMobile: toEm(variables.$mobile);
     cursor: pointer;
     transition: filter 0.2s;
 
-    // Белая трубка перед текстом
-    &::before {
-      content: "";
-      width: toRem(20);
-      height: toRem(20);
-      background-color: currentColor;
-      mask: url("../img/contact/phone.svg") center / contain no-repeat;
-    }
-
     @media (any-hover: hover) {
-      &:hover {
+      &:enabled:hover {
         filter: brightness(0.92);
       }
     }
+
+    &:disabled {
+      color: var(--text-secondary-color);
+      background-color: var(--bg-subtle-color);
+      cursor: wait;
+
+      &::before {
+        content: "";
+        width: toRem(16);
+        height: toRem(16);
+        border: toRem(2) solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        background-color: transparent;
+
+        @media (prefers-reduced-motion: no-preference) {
+          animation: contact-popup-spinner 0.8s linear infinite;
+        }
+      }
+    }
+
+    &--close { width: 100%; }
   }
 
   &__policy {
@@ -234,6 +258,7 @@ $bpMobile: toEm(variables.$mobile);
 
     a {
       display: inline;
+      color: var(--brand-dark-color);
       text-decoration: underline;
     }
 
@@ -243,17 +268,95 @@ $bpMobile: toEm(variables.$mobile);
       height: toRem(16);
       accent-color: var(--brand-color);
     }
+
+    input[aria-invalid="true"] { outline: toRem(1) solid var(--offer-color); }
   }
 
-  &__error,
-  &__status {
+  &__error {
+    color: var(--offer-color);
     font-size: toRem(13);
     line-height: toRem(18);
-
     &:empty { display: none; }
   }
 
-  &__error { color: var(--offer-color); }
-  &__status { color: var(--text-secondary-color); }
-  &--measure &__submit::before { display: none; }
+  // Ошибка при потере фокуса не должна сдвигать цель текущего клика.
+  &__input--phone:invalid:not(:placeholder-shown) + [data-phone-error] {
+    min-block-size: toRem(18);
+
+    &:empty { display: block; }
+
+    @media (max-width: toEm(359.98)) {
+      min-block-size: toRem(36);
+    }
+  }
+
+  &__request-error {
+    padding: toRem(10) toRem(12);
+    border: toRem(1) solid var(--offer-color);
+    border-radius: toRem(8);
+    background-color: var(--surface-alt-color);
+    color: var(--offer-color);
+    font-size: toRem(13);
+    line-height: toRem(18);
+
+    a {
+      display: inline;
+      font-weight: 600;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+  }
+
+  &__announcement {
+    position: absolute;
+    width: toRem(1);
+    height: toRem(1);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__confirmation {
+    display: grid;
+    justify-items: center;
+    gap: toRem(8);
+    margin-bottom: toRem(12);
+    padding: toRem(24) toRem(16);
+    border-radius: toRem(12);
+    background-color: var(--brand-tint-color);
+    color: var(--text-color);
+    text-align: center;
+    line-height: toRem(22);
+
+    strong {
+      display: block;
+      white-space: nowrap;
+    }
+  }
+
+  &__confirmation-icon {
+    display: grid;
+    place-items: center;
+    width: toRem(40);
+    height: toRem(40);
+    border-radius: 50%;
+    background-color: var(--brand-color);
+
+    &::before {
+      content: "";
+      width: toRem(16);
+      height: toRem(9);
+      border-bottom: toRem(2) solid var(--text-light-color);
+      border-left: toRem(2) solid var(--text-light-color);
+      transform: translateY(#{toRem(-2)}) rotate(-45deg);
+    }
+  }
+
+  @media (max-width: $bpMobile) {
+    &__list { margin-bottom: toRem(16); }
+    &__link { min-height: toRem(48); padding-block: toRem(6); }
+  }
+}
+
+@keyframes contact-popup-spinner {
+  to { transform: rotate(360deg); }
 }

@@ -377,7 +377,7 @@ class Popup {
 	}
 	_focusCatch(e) {
 		const focusable = this.targetOpen.element.querySelectorAll(this._focusEl);
-		const focusArray = Array.from(focusable).filter((element) => !element.closest('[hidden]'));
+		const focusArray = Array.from(focusable).filter((element) => !element.closest('[hidden]') && !element.matches(':disabled'));
 		if (!focusArray.length) return;
 		const focusedIndex = focusArray.indexOf(document.activeElement);
 

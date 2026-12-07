@@ -1,30 +1,57 @@
-<form action="#" method="post" class="contact-popup__form" data-request-preview>
-  <input type="hidden" name="system_form_id" value="{{ formId }}">
-  <div class="contact-popup__field">
-    <label for="{{ id }}-name">Имя <span aria-hidden="true">*</span></label>
-    <input id="{{ id }}-name" class="contact-popup__input" type="text" name="data[new][name]" autocomplete="name" pattern=".*\S.*" required>
-  </div>
-  <div class="contact-popup__field">
-    <label for="{{ id }}-phone">Телефон <span aria-hidden="true">*</span></label>
-    <input id="{{ id }}-phone" class="contact-popup__input contact-popup__input--phone" type="tel" name="data[new][phone]" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" pattern="\+7 \([3489][0-9]{2}\) [0-9]{3}-[0-9]{2}-[0-9]{2}" aria-describedby="{{ id }}-phone-error" data-phone-mask required>
-    <p class="contact-popup__error" id="{{ id }}-phone-error" data-phone-error aria-live="polite"></p>
-  </div>
-  <if condition="callback">
-    <div class="contact-popup__field">
-      <label for="{{ id }}-email">Email <span aria-hidden="true">*</span></label>
-      <input id="{{ id }}-email" class="contact-popup__input" type="email" name="data[new][email]" autocomplete="email" required>
+<div data-request-panel>
+  <form action="/udata/webforms/send/?transform=ajax/redesign/modules/WebForms/AjaxPostInfo.xsl" method="post" enctype="multipart/form-data" class="contact-popup__form" data-request-form data-transform="ajax/redesign/modules/WebForms/AjaxPostInfo.xsl" data-goal="{{ goal }}">
+    <if condition="callback">
+      <h3 class="contact-popup__subtitle">Заказать звонок</h3>
+    </if>
+    <input type="hidden" name="system_form_id" value="{{ formId }}">
+    <input type="hidden" name="system_email_to" value="{{ recipient }}">
+    <fieldset class="contact-popup__fields" data-request-fields>
+      <div class="contact-popup__field">
+        <label for="{{ id }}-name">Имя <span aria-hidden="true">*</span></label>
+        <input id="{{ id }}-name" class="contact-popup__input" type="text" name="data[new][name]" placeholder="Как к вам обращаться" autocomplete="name" pattern=".*\S.*" aria-describedby="{{ id }}-name-error" required>
+        <p class="contact-popup__error" id="{{ id }}-name-error" data-request-field-error="Укажите имя."></p>
+      </div>
+      <div class="contact-popup__field">
+        <label for="{{ id }}-phone">Телефон <span aria-hidden="true">*</span></label>
+        <input id="{{ id }}-phone" class="contact-popup__input contact-popup__input--phone" type="tel" name="data[new][phone]" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" pattern="\+7 \([3489]\d\d\) \d\d\d-\d\d-\d\d" aria-describedby="{{ id }}-phone-error" data-phone-mask required>
+        <p class="contact-popup__error" id="{{ id }}-phone-error" data-phone-error aria-live="polite"></p>
+      </div>
+      <if condition="callback">
+        <div class="contact-popup__field">
+          <label for="{{ id }}-email">Email <span aria-hidden="true">*</span></label>
+          <input id="{{ id }}-email" class="contact-popup__input" type="email" name="data[new][email]" autocomplete="email" aria-describedby="{{ id }}-email-error" required>
+          <p class="contact-popup__error" id="{{ id }}-email-error" data-request-field-error="Введите корректный email."></p>
+        </div>
+      </if>
+      <else>
+        <div class="contact-popup__field">
+          <label for="{{ id }}-time">Удобное время</label>
+          <input id="{{ id }}-time" class="contact-popup__input" type="text" name="data[new][time]" placeholder="Например, после 18:00">
+        </div>
+      </else>
+      <div class="contact-popup__field">
+        <label class="contact-popup__policy">
+          <input type="checkbox" name="personal_data" value="1" aria-describedby="{{ id }}-consent-error" required>
+          <span>Согласен с <a href="/politika-zawity-i-obrabotki-personalnyh-dannyh/">политикой обработки персональных данных</a></span>
+        </label>
+        <p class="contact-popup__error" id="{{ id }}-consent-error" data-request-field-error="Подтвердите согласие на обработку персональных данных." data-consent-error></p>
+      </div>
+    </fieldset>
+    <p class="contact-popup__request-error" data-request-error role="alert" tabindex="-1" hidden>
+      Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам: <a href="tel:+74955324941">+7 (495) 532-49-41</a>.
+    </p>
+    <button type="submit" class="contact-popup__submit">
+      <span data-request-submit-label>{{ submit }}</span>
+      <span data-request-pending-label hidden>Отправляем…</span>
+    </button>
+  </form>
+  <p class="contact-popup__announcement" data-request-announcement role="status"></p>
+  <div class="contact-popup__result" data-request-success hidden>
+    <div class="contact-popup__confirmation">
+      <span class="contact-popup__confirmation-icon" aria-hidden="true"></span>
+      <h3 class="contact-popup__subtitle" tabindex="-1">Спасибо! Заявка принята</h3>
+      <p>Мы перезвоним вам по номеру <strong data-request-success-phone></strong></p>
     </div>
-  </if>
-  <else>
-    <div class="contact-popup__field">
-      <label for="{{ id }}-time">Удобное время</label>
-      <input id="{{ id }}-time" class="contact-popup__input" type="text" name="data[new][time]" placeholder="Например, после 18:00">
-    </div>
-  </else>
-  <label class="contact-popup__policy">
-    <input type="checkbox" name="personal_data" value="1" required>
-    <span>Согласен с <a href="/politika-zawity-i-obrabotki-personalnyh-dannyh/">политикой обработки персональных данных</a></span>
-  </label>
-  <button type="submit" class="contact-popup__submit">{{ submit }}</button>
-  <p class="contact-popup__status" data-request-status role="status"></p>
-</form>
+    <button type="button" class="contact-popup__submit contact-popup__submit--close" data-close>Закрыть</button>
+  </div>
+</div>

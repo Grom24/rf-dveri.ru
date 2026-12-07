@@ -93,7 +93,7 @@ export default defineConfig({
     hmr: true,
     // API боевого сайта (подсказки поиска) — в разработке запросы уходят на прод без CORS
     proxy: {
-      '/udata': {
+      '/udata/search/getSearchHints/': {
         target: 'https://www.rf-dveri.ru',
         changeOrigin: true,
       },
