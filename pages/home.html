@@ -12,8 +12,8 @@
                 <ul class="splide__list">
                   <!-- Баннер: фото на всю площадь (hero__cover) и подпись поверх; подпись необязательна -->
                   <li class="splide__slide">
-                    <a href="#" class="hero__banner">
-                      <img class="hero__cover" src="/img/home/hero-enamel.jpg" alt="" width="1774" height="440">
+                    <a href="/mezhkomnatnye-dveri-ot-proizvoditelya/pokrytie/emal/" class="hero__banner">
+                      <img class="hero__cover" src="/img/home/hero-enamel.jpg" alt="" width="1774" height="438" fetchpriority="high">
                       <div class="hero__caption">
                         <p class="hero__caption-title">Двери с покрытием эмали</p>
                         <p class="hero__caption-text">Двери покрытые многослойной эмалью,<br>выполняем заказы по каталогу RAL и NCS</p>
@@ -22,8 +22,8 @@
                     </a>
                   </li>
                   <li class="splide__slide">
-                    <a href="#" class="hero__banner">
-                      <img class="hero__cover hero__cover--massiv" src="/img/home/hero-massiv.png" alt="" width="1774" height="887">
+                    <a href="/mezhkomnatnye-dveri-ot-proizvoditelya/material/massiv_dereva/" class="hero__banner">
+                      <img class="hero__cover hero__cover--massiv" src="/img/home/hero-massiv.png" alt="" width="1774" height="887" loading="lazy">
                       <div class="hero__caption">
                         <p class="hero__caption-title">Двери из массива</p>
                         <p class="hero__caption-text">Межкомнатные двери из ценных пород дерева,<br>100% массив ольхи, бука, ясеня, дуба</p>
@@ -32,8 +32,8 @@
                     </a>
                   </li>
                   <li class="splide__slide">
-                    <a href="#" class="hero__banner">
-                      <img class="hero__cover" src="/img/home/hero-hidden.jpg" alt="" width="1774" height="440">
+                    <a href="/mezhkomnatnye-dveri-ot-proizvoditelya/skrytye-dveri/" class="hero__banner">
+                      <img class="hero__cover" src="/img/home/hero-hidden.jpg" alt="" width="1774" height="434" loading="lazy">
                       <div class="hero__caption">
                         <p class="hero__caption-title">Скрытые двери</p>
                         <p class="hero__caption-text">Скрытые двери от производителя<br>высотой от 2000 мм до 3000 мм</p>
@@ -42,8 +42,8 @@
                     </a>
                   </li>
                   <li class="splide__slide">
-                    <a href="#" class="hero__banner">
-                      <img class="hero__cover" src="/img/home/hero-glass.jpg" alt="" width="1774" height="440">
+                    <a href="/mezhkomnatnye-dveri-ot-proizvoditelya/material/steklyannye_dveri/" class="hero__banner">
+                      <img class="hero__cover" src="/img/home/hero-glass.jpg" alt="" width="1774" height="431" loading="lazy">
                       <div class="hero__caption">
                         <p class="hero__caption-title">Стеклянные двери</p>
                         <p class="hero__caption-text">Стеклянные двери от производителя по вашим размерам<br>в течение 5 рабочих дней</p>
@@ -166,25 +166,25 @@
             <ul class="services__grid">
               <li>
                 <button type="button" class="service-card" data-popup="#measure">
-                  <span class="service-card__media"><img class="service-card__icon" src="/img/home/service-measure-2026.svg" alt="" loading="lazy"></span>
+                  <span class="service-card__media"><img class="service-card__icon" src="/img/home/service-measure-2026.svg" alt="" width="68" height="68" loading="lazy"></span>
                   <span class="service-card__name">Замер</span>
                 </button>
               </li>
               <li>
                 <a href="#" class="service-card">
-                  <span class="service-card__media"><img class="service-card__icon" src="/img/home/service-delivery-2026.svg" alt="" loading="lazy"></span>
+                  <span class="service-card__media"><img class="service-card__icon" src="/img/home/service-delivery-2026.svg" alt="" width="58" height="55" loading="lazy"></span>
                   <span class="service-card__name">Доставка</span>
                 </a>
               </li>
               <li>
                 <a href="#" class="service-card">
-                  <span class="service-card__media"><img class="service-card__icon" src="/img/home/service-install-2026.svg" alt="" loading="lazy"></span>
+                  <span class="service-card__media"><img class="service-card__icon" src="/img/home/service-install-2026.svg" alt="" width="54" height="61" loading="lazy"></span>
                   <span class="service-card__name">Установка дверей</span>
                 </a>
               </li>
               <li>
                 <a href="#" class="service-card">
-                  <span class="service-card__media"><img class="service-card__icon" src="/img/home/service-warranty-2026.svg" alt="" loading="lazy"></span>
+                  <span class="service-card__media"><img class="service-card__icon" src="/img/home/service-warranty-2026.svg" alt="" width="68" height="68" loading="lazy"></span>
                   <span class="service-card__name">Гарантия</span>
                 </a>
               </li>
@@ -215,8 +215,15 @@
             </div>
             <div class="shops__body">
               <div class="shops__map-panel">
-                <div class="shops__map" id="shops-map" aria-label="Карта магазинов" data-map-src="https://api-maps.yandex.ru/v3/?apikey=3b73b6bd-d5ae-4676-affb-489f9f1d433f&amp;lang=ru_RU"></div>
-                <a class="shops__attribution" href="https://yandex.ru/legal/maps_termsofuse/?lang=ru" target="_blank" rel="noopener">© Яндекс · Условия использования</a>
+                <div class="shops__map" id="shops-map" role="region" aria-label="Карта магазинов" tabindex="-1" data-map-src="https://api-maps.yandex.ru/v3/?apikey=3b73b6bd-d5ae-4676-affb-489f9f1d433f&amp;lang=ru_RU"></div>
+                <div class="shops__map-meta">
+                  <div class="shops__map-consent" data-map-consent hidden>
+                    <button type="button" aria-describedby="shops-map-disclosure">Загрузить Яндекс Карту</button>
+                    <p id="shops-map-disclosure">При загрузке Яндекс может получить IP-адрес и ID устройства.</p>
+                    <p data-map-status role="status"></p>
+                  </div>
+                  <a class="shops__attribution" href="https://yandex.ru/legal/maps_termsofuse/?lang=ru" target="_blank" rel="noopener">© Яндекс · Условия использования</a>
+                </div>
               </div>
               <ul class="shops__list">
                 <li><include src="src/html/_shop-card.html" locals='{"short":"Белорусские двери","name":"Фирменный магазин Белорусские двери","address":"г. Москва, ул. Волгоградский проспект, д. 32, корп. 25, ТЦ «Квадратный Метр», 2 этаж, пав. 3","mobileAddress":"Волгоградский пр., 32, к. 25, пав. 3","hours":"с 10:00 до 20:00","mobileHours":"10–20","href":"/contacts/firmennyj-magazin-belorusskie-dveri/"}'></include></li>
@@ -455,73 +462,73 @@
                 <ul class="splide__list">
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-01.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-01.png" alt="" width="183" height="61" loading="lazy"></span>
                         <span class="maker-card__name">Владимирские</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-02.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-02.png" alt="" width="183" height="61" loading="lazy"></span>
                         <span class="maker-card__name">Ульяновские</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-03.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-03.png" alt="" width="183" height="61" loading="lazy"></span>
                         <span class="maker-card__name">Белорусские</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-04.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-04.png" alt="" width="183" height="74" loading="lazy"></span>
                         <span class="maker-card__name">Albero</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-05.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-05.png" alt="" width="183" height="72" loading="lazy"></span>
                         <span class="maker-card__name">Profilo Porte</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-06.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-06.png" alt="" width="183" height="63" loading="lazy"></span>
                         <span class="maker-card__name">Верда</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-07.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-07.png" alt="" width="183" height="62" loading="lazy"></span>
                         <span class="maker-card__name">El'Porta</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-08.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-08.png" alt="" width="183" height="78" loading="lazy"></span>
                         <span class="maker-card__name">Ковровские</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-09.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-09.png" alt="" width="183" height="80" loading="lazy"></span>
                         <span class="maker-card__name">Мариам</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-10.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-10.png" alt="" width="183" height="71" loading="lazy"></span>
                         <span class="maker-card__name">Оникс</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-11.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-11.png" alt="" width="183" height="61" loading="lazy"></span>
                         <span class="maker-card__name">Акма</span>
                       </a>
                   </li>
                   <li class="splide__slide">
                     <a href="#" class="maker-card">
-                        <span class="maker-card__logo"><img src="/img/home/maker-12.png" alt="" loading="lazy"></span>
+                        <span class="maker-card__logo"><img src="/img/home/maker-12.png" alt="" width="183" height="71" loading="lazy"></span>
                         <span class="maker-card__name">Kapelli</span>
                       </a>
                   </li>

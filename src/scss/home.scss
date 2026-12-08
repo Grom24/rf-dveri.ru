@@ -240,10 +240,20 @@ $bpMobile: toEm(variables.$mobile);
   @media (max-width: $bpMobile) {
     padding-top: toRem(14);
 
+    &__banner {
+      display: grid;
+      align-content: center;
+      min-height: var(--hero-height);
+      height: 100%;
+      padding: toRem(22) toRem(16) toRem(34);
+    }
+
     &__caption {
-      left: toRem(16);
+      position: relative;
+      inset: auto;
       gap: toRem(8);
-      max-width: calc(100% - #{toRem(32)});
+      max-width: 100%;
+      translate: none;
     }
 
     &__caption-title { font-size: toRem(20); line-height: toRem(28); }
@@ -620,7 +630,26 @@ $bpMobile: toEm(variables.$mobile);
   }
 
   &__map-panel { display: flex; flex-direction: column; gap: toRem(6); min-width: 0; }
-  &__attribution { color: var(--text-secondary-color); font-size: toRem(12); line-height: toRem(16); text-align: right; }
+  &__map-meta { display: grid; gap: toRem(4); }
+  &__attribution { justify-self: end; color: var(--text-secondary-color); font-size: toRem(12); line-height: toRem(16); }
+
+  &__map-consent {
+    color: var(--text-secondary-color);
+    font-size: toRem(12);
+    line-height: toRem(16);
+
+    button {
+      min-height: toRem(28);
+      color: var(--brand-dark-color);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: toRem(2);
+
+      &:disabled { opacity: 0.65; cursor: wait; }
+    }
+
+    [data-map-status]:not(:empty) { margin-top: toRem(4); }
+  }
 
   &__map {
     flex-grow: 1;
@@ -628,7 +657,7 @@ $bpMobile: toEm(variables.$mobile);
     min-height: toRem(560);
     border-radius: toRem(8);
     overflow: hidden;
-    background: var(--bg-image-color) url("../img/home/shops-map.png") center / contain no-repeat;
+    background: var(--bg-image-color) url("../img/home/shops-map.webp") center / contain no-repeat;
 
     // Пока открыт балун, кнопки зума не перекрывают его (класс ставит shops-map.js)
     &.is-balloon-open .ymaps3--controls {
@@ -692,10 +721,13 @@ $bpMobile: toEm(variables.$mobile);
       }
     }
 
-    &__attribution {
+    &__map-meta {
       grid-row: 3;
       padding: toRem(4) toRem(12);
       border-top: toRem(1) solid var(--line-soft-color);
+    }
+
+    &__attribution {
       font-size: toRem(10);
       line-height: toRem(14);
     }
@@ -1040,6 +1072,8 @@ $bpMobile: toEm(variables.$mobile);
     flex-shrink: 0;
 
     img {
+      width: auto;
+      height: auto;
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
