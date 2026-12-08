@@ -1,0 +1,17 @@
+<details class="estimate__group" data-estimate-group="{{ expanded }}">
+  <summary>{{ title }}</summary>
+  <div class="estimate__rows">
+    <each loop="row in rows">
+      <div class="estimate__row" data-estimate-row data-price="{{ row[2] }}">
+        <label for="qty-{{ row[0] }}">{{ row[1] }}</label>
+        <span class="estimate__price">{{ new Intl.NumberFormat('ru-RU').format(row[2]) }} ₽</span>
+        <div class="estimate__quantity">
+          <button type="button" data-estimate-step="-1" aria-label="Уменьшить количество: {{ row[1] }}" disabled>−</button>
+          <input type="number" id="qty-{{ row[0] }}" min="0" max="999" step="1" value="0" inputmode="numeric" autocomplete="off">
+          <button type="button" data-estimate-step="1" aria-label="Увеличить количество: {{ row[1] }}">+</button>
+        </div>
+        <output class="estimate__sum" for="qty-{{ row[0] }}" data-estimate-sum>0 ₽</output>
+      </div>
+    </each>
+  </div>
+</details>

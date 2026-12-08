@@ -1,0 +1,42 @@
+<extends src="src/html/inner/_layout.html" locals='{"title":"Гарантия и возврат"}'>
+  <block name="content">
+    <header class="inner-intro">
+      <h1>Гарантия и возврат</h1>
+      <p class="inner-intro__copy">Что подготовить для обращения по гарантии, обмену или возврату товара.</p>
+    </header>
+
+    <nav class="inner-topics" aria-label="На этой странице">
+      <a class="inner-topic" href="#exchange">Обмен и возврат</a>
+      <a class="inner-topic" href="#warranty">Гарантия производителя</a>
+      <a class="inner-topic" href="#claim">Обращение по дефекту</a>
+    </nav>
+
+    <div class="inner-flow">
+      <div class="inner-flow__main">
+        <section class="inner-panel" id="exchange" aria-labelledby="exchange-title">
+          <h2 id="exchange-title">Обмен и возврат</h2>
+          <p>Обратитесь в магазин, где оформляли покупку. Подготовьте номер заказа, накладную или чек и уточните порядок обмена для вашей комплектации.</p>
+          <p>Условия зависят от товара и способа покупки. Подробности опубликованы в разделе гарантии и в публичной оферте.</p>
+          <a class="inner-link" href="https://www.rf-dveri.ru/publichnaya-oferta/">Публичная оферта</a>
+        </section>
+        <section class="inner-panel" id="warranty" aria-labelledby="warranty-title">
+          <h2 id="warranty-title">Гарантия производителя</h2>
+          <p>Срок гарантии и требования к эксплуатации смотрите в документах на выбранную дверь. Сохраните документы на товар, а также сведения о монтаже, если заказывали его отдельно.</p>
+        </section>
+        <section class="inner-panel" id="claim" aria-labelledby="claim-title">
+          <h2 id="claim-title">Что делать, если обнаружили дефект</h2>
+          <ol class="inner-list">
+            <li>Запишите номер заказа и опишите, когда заметили дефект.</li>
+            <li>Приложите фотографии и документы о покупке.</li>
+            <li>Напишите в магазин. Менеджер уточнит комплект документов и дальнейший порядок.</li>
+          </ol>
+          <div class="inner-actions">
+            <a class="inner-button inner-button--outline" href="mailto:rf-dveri@yandex.ru?subject=Гарантия%20и%20возврат">Написать в магазин</a>
+            <a class="inner-button inner-button--outline" href="https://www.rf-dveri.ru/contacts/">Контакты магазинов</a>
+          </div>
+        </section>
+      </div>
+      <include src="src/html/inner/_help.html" locals='{"title":"Вопрос по вашему заказу","text":"Подскажем, куда обратиться и какие документы подготовить.","action":"Заказать звонок","popup":"#contact"}'></include>
+    </div>
+  </block>
+</extends>

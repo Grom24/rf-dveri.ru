@@ -32,9 +32,26 @@ function collectHtmlFiles(dir) {
   return result
 }
 
+// Публичные адреса разделов совпадают с адресами CMS.
+const innerRoutes = [
+  'dveri_optom',
+  'dostavka_i_oplata',
+  'ustanovka_dverej',
+  'garantiya_i_vozvrat',
+  'about/vakansii',
+  'poleznye_sovety',
+  'poleznye_sovety/otdelka-otkosov-vhodnoj-dveri',
+  'about/novosti',
+  'about/otzyvy',
+]
+
 const pages = [
   { name: 'index', path: resolve(__dirname, '../index.html') },
   ...collectHtmlFiles(pagesDir),
+  ...innerRoutes.map(route => ({
+    name: route,
+    path: resolve(__dirname, '..', route, 'index.html'),
+  })),
 ]
 
 export default pages

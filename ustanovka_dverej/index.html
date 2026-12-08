@@ -1,0 +1,76 @@
+<extends src="src/html/inner/_layout.html" locals='{"title":"Установка дверей"}'>
+  <block name="content">
+    <header class="inner-intro">
+      <h1>Установка дверей</h1>
+      <p class="inner-intro__copy">Рассчитайте стоимость установки межкомнатных и входных дверей. Итоговую смету мастер уточнит после осмотра проёма.</p>
+    </header>
+
+    <section class="inner-flow" data-estimate aria-label="Калькулятор установки">
+      <div class="estimate">
+        <include src="src/html/inner/_estimate-group.html" locals='{
+          "title":"Межкомнатные двери","expanded":true,
+          "rows":[
+            ["interior-multiple","Межкомнатная дверь при заказе от двух",8000],
+            ["sliding","Одинарная раздвижная дверь",8500],
+            ["book","Складная дверь-книжка",9000],
+            ["enamel","Одинарная эмалевая дверь",8500],
+            ["solid","Дверь из массива",6000],
+            ["invisible","Скрытая дверь Invisible",7000],
+            ["roto","Одинарная дверь с рото-механизмом",6500],
+            ["interior-single","Одна межкомнатная дверь",10000],
+            ["compack","Одинарная дверь Compack",8000]
+          ]
+        }'></include>
+        <include src="src/html/inner/_estimate-group.html" locals='{
+          "title":"Входные двери","expanded":false,
+          "rows":[
+            ["steel","Металлическая дверь до 80 кг",7000],
+            ["wooden","Одинарная деревянная дверь",20000],
+            ["aluminium","Алюминиевая дверь до 80 кг",7500]
+          ]
+        }'></include>
+        <include src="src/html/inner/_estimate-group.html" locals='{
+          "title":"Дополнительные работы","expanded":false,
+          "rows":[
+            ["cylinder","Врезка цилиндрового замка",900],
+            ["bathroom","Врезка сантехнического замка",900],
+            ["extension","Установка добора до 100 мм",800],
+            ["portal","Сборка и установка портала",4500],
+            ["door-trim","Подрезка двери сверху или снизу",1500],
+            ["trim-standard","Роспуск обычного наличника, пог. м",150],
+            ["trim-telescopic","Роспуск телескопического наличника, пог. м",200],
+            ["bolt","Врезка ригеля",200],
+            ["hinge","Врезка дополнительной петли",200],
+            ["threshold","Монтаж порога",200],
+            ["remove-entrance","Демонтаж входной двери",1500],
+            ["capital","Отделка проёма капителью с одной стороны",700],
+            ["adjust-vertical","Корректировка проёма по высоте",1000],
+            ["adjust-horizontal","Корректировка проёма по ширине",500],
+            ["remove-frame","Демонтаж коробки и полотна",500],
+            ["supplies","Расходные материалы на одну дверь",500]
+          ]
+        }'></include>
+      </div>
+      <aside class="inner-help" aria-label="Итог расчёта">
+        <div>
+          <h2>Предварительный расчёт</h2>
+          <output class="estimate__total" data-estimate-total aria-live="polite">0 ₽</output>
+          <p>Стоимость выезда и работ по подготовке проёма уточнит менеджер.</p>
+        </div>
+        <button type="button" class="inner-button" data-popup="#measure" data-estimate-submit>Вызвать замерщика</button>
+      </aside>
+    </section>
+
+    <section class="inner-section" aria-labelledby="installation-steps">
+      <h2 id="installation-steps">Как проходит монтаж</h2>
+      <div class="inner-grid">
+        <article class="inner-panel"><h3>Замер</h3><p>Проверяем размеры и состояние проёма, определяем необходимость демонтажа и подготовки.</p></article>
+        <article class="inner-panel"><h3>Установка</h3><p>Собираем коробку, устанавливаем полотно, наличники и фурнитуру по согласованной смете.</p></article>
+        <article class="inner-panel"><h3>Приёмка</h3><p>Проверяем зазоры, открывание, работу ручек и замков вместе с вами.</p></article>
+      </div>
+    </section>
+  </block>
+  <block name="scripts">
+    <script type="module" src="/src/js/pages/installation-estimate.js"></script>
+  </block>
+</extends>

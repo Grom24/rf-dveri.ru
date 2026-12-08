@@ -1,0 +1,42 @@
+<extends src="src/html/inner/_layout.html" locals='{"title":"Полезные советы"}'>
+  <block name="content">
+    <header class="inner-intro">
+      <h1>Полезные советы про двери</h1>
+      <p class="inner-intro__copy">Как подобрать дверь, подготовить проём и выбрать фурнитуру.</p>
+    </header>
+
+    <section data-story-filter aria-label="Статьи">
+      <div class="inner-topics" role="group" aria-label="Категории статей" data-story-categories hidden>
+        <button type="button" class="inner-topic" data-story-category="" aria-pressed="true" aria-controls="advice-stories">Все статьи</button>
+        <button type="button" class="inner-topic" data-story-category="5207331" aria-pressed="false" aria-controls="advice-stories">Входные двери</button>
+        <button type="button" class="inner-topic" data-story-category="5207330" aria-pressed="false" aria-controls="advice-stories">Межкомнатные двери</button>
+        <button type="button" class="inner-topic" data-story-category="5207332" aria-pressed="false" aria-controls="advice-stories">Перегородки</button>
+        <button type="button" class="inner-topic" data-story-category="5211160" aria-pressed="false" aria-controls="advice-stories">Фурнитура</button>
+      </div>
+      <div class="media-grid" id="advice-stories">
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207331","label":"Входные двери","title":"Отделка откосов входной двери","description":"Материалы для внутренней и наружной отделки проёма.","href":"/poleznye_sovety/otdelka-otkosov-vhodnoj-dveri/","image":"/img/advice/entrance-installation-measure.jpg"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207330","label":"Межкомнатные двери","title":"Как выбрать дверь в спальню","description":"Что влияет на тишину, приватность и удобство.","href":"https://www.rf-dveri.ru/poleznye_sovety/dver-v-spalnyu/","image":"/img/home/hero-hidden.jpg"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207330","label":"Межкомнатные двери","title":"Как подобрать дверь на кухню","description":"На что смотреть при выборе конструкции и отделки.","href":"https://www.rf-dveri.ru/poleznye_sovety/dver-na-kuhnyu-nuzhna-li-i-kakuyu-vybrat/","image":"/img/home/hero-glass.jpg"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5211160","label":"Фурнитура","title":"Петли для межкомнатных дверей","description":"Как сопоставить тип петли, нагрузку и конструкцию двери.","href":"https://www.rf-dveri.ru/poleznye_sovety/kak-vybrat-petli-dlya-mezhkomnatnyh-dverej/","image":"/img/home/news-02.png"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207331","label":"Входные двери","title":"Установка входной двери","description":"Что подготовить и в каком порядке выполнять монтаж.","href":"https://www.rf-dveri.ru/poleznye_sovety/ustanovka-vhodnoj-dveri-svoimi-rukami/","image":"/img/advice/entrance-installation-measure.jpg"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207330","label":"Межкомнатные двери","title":"Установка межкомнатной двери","description":"Порядок работ от проверки проёма до регулировки полотна.","href":"https://www.rf-dveri.ru/poleznye_sovety/ustanovka-mezhkomnatnoj-dveri-svoimi-rukami/","image":"/img/home/door-v1-pg.png"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207330","label":"Межкомнатные двери","title":"Двери для небольшой квартиры","description":"Способы открывания, которые помогают освободить место.","href":"https://www.rf-dveri.ru/poleznye_sovety/mezhkomnatnye-dveri-dlya-malenkoj-kvartiry/","image":"/img/home/popular-04.png"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207330","label":"Межкомнатные двери","title":"Как выбрать доборы","description":"Виды доборов, размеры и совместимость с коробкой.","href":"https://www.rf-dveri.ru/poleznye_sovety/dobory-dlya-dverej-vidy-razmery-vybor/","image":"/img/home/hero-enamel.jpg"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207331","label":"Входные двери","title":"Дверь с электронным замком","description":"Что проверить перед покупкой двери с электронным доступом.","href":"https://www.rf-dveri.ru/poleznye_sovety/vhodnye-dveri-s-elektronnym-zamkom-kak-vybrat/","image":"/img/home/tv-entrance.png"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207331","label":"Входные двери","title":"Как усилить защиту входной двери","description":"Роль замков, цилиндра, броненакладки и правильного монтажа.","href":"https://www.rf-dveri.ru/poleznye_sovety/zashchita-vhodnoy-dveri-ot-vzloma/","image":"/img/home/entrance-01.jpg"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207331","label":"Входные двери","title":"Выбор технической двери","description":"Назначение, требования к проёму и комплектация.","href":"https://www.rf-dveri.ru/poleznye_sovety/kak-vybrat-tehnicheskuyu-dver/","image":"/img/home/entrance-04.jpg"}'></include>
+        <include src="src/html/inner/_story.html" locals='{"topic":"5207331","label":"Входные двери","title":"Как выбрать замок для входной двери","description":"Типы замков, классы и комплектация.","href":"https://www.rf-dveri.ru/poleznye_sovety/kak-vybrat-zamok-dlya-vhodnoy-dveri/","image":"/img/home/tv-entrance.png"}'></include>
+      </div>
+      <div class="inner-panel" data-story-empty hidden>
+        <p>В этой категории пока нет опубликованных материалов.</p>
+        <button type="button" class="inner-button inner-button--outline" data-story-reset>Показать все статьи</button>
+      </div>
+      <div class="inner-actions">
+        <a class="inner-button inner-button--outline" data-story-archive href="https://www.rf-dveri.ru/poleznye_sovety/?p=2">Следующие статьи</a>
+      </div>
+    </section>
+  </block>
+  <block name="scripts">
+    <script type="module" src="/src/js/pages/advice-filter.js"></script>
+  </block>
+</extends>

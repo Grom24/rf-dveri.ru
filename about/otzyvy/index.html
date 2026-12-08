@@ -1,0 +1,107 @@
+<extends src="src/html/inner/_layout.html" locals='{"title":"Отзывы"}'>
+  <block name="content">
+    <header class="inner-intro">
+      <h1>Отзывы клиентов</h1>
+      <div class="inner-actions">
+        <a class="inner-button" href="#add-review">Добавить отзыв</a>
+        <a class="inner-button inner-button--outline" href="https://www.rf-dveri.ru/about/otzyvy/">Все отзывы магазина</a>
+      </div>
+    </header>
+    <div class="reviews-layout">
+      <section aria-label="Отзывы покупателей">
+        <div class="reviews-list" id="reviews-list" data-review-list>
+          <article class="inner-panel review-entry" data-review-entry>
+            <header>
+              <div>
+                <h2>Роман</h2>
+                <time datetime="2024-03-27">27 марта 2024</time>
+              </div>
+              <div class="review-stars" role="img" aria-label="Оценка недоступна" title="Оценка недоступна"><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span></div>
+            </header>
+            <p>«Привезли, установили и главное жена в восторге.»</p>
+          </article>
+          <article class="inner-panel review-entry" data-review-entry>
+            <header>
+              <div>
+                <h2>Дмитрий</h2>
+                <time datetime="2024-03-08">8 марта 2024</time>
+              </div>
+              <div class="review-stars" role="img" aria-label="Оценка недоступна" title="Оценка недоступна"><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span></div>
+            </header>
+            <p>«Монтаж осуществили вовремя. Рекомендую»</p>
+          </article>
+          <article class="inner-panel review-entry" data-review-entry>
+            <header>
+              <div>
+                <h2>Alexey</h2>
+                <time datetime="2024-02-24">24 февраля 2024</time>
+              </div>
+              <div class="review-stars" role="img" aria-label="Оценка недоступна" title="Оценка недоступна"><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span></div>
+            </header>
+            <p>«все осталось как обещали»</p>
+          </article>
+          <article class="inner-panel review-entry" data-review-entry>
+            <header>
+              <div>
+                <h2>Alexey</h2>
+                <time datetime="2023-05-10">10 мая 2023</time>
+              </div>
+              <div class="review-stars" role="img" aria-label="4 из 5"><span class="review-star is-filled" aria-hidden="true"></span><span class="review-star is-filled" aria-hidden="true"></span><span class="review-star is-filled" aria-hidden="true"></span><span class="review-star is-filled" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span></div>
+            </header>
+            <p>«Твердая четверка.»</p>
+          </article>
+          <article class="inner-panel review-entry" data-review-entry>
+            <header>
+              <div>
+                <h2>Dana3223</h2>
+                <time datetime="2022-10-26">26 октября 2022</time>
+              </div>
+              <div class="review-stars" role="img" aria-label="Оценка недоступна" title="Оценка недоступна"><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span><span class="review-star" aria-hidden="true"></span></div>
+            </header>
+            <p>«Уверен, что фирма дорожит своим имиджем!»</p>
+          </article>
+        </div>
+        <nav class="review-pagination" aria-label="Страницы отзывов" data-review-pagination hidden>
+          <a href="?page=1" data-review-page="1" aria-label="Страница 1">1</a>
+          <a href="?page=2" data-review-page="2" aria-label="Страница 2">2</a>
+          <a href="?page=2" data-review-next>Далее</a>
+        </nav>
+        <p class="review-note">На этой странице показаны цитаты из опубликованных отзывов.</p>
+      </section>
+      <section class="inner-panel" id="add-review" aria-labelledby="add-review-title">
+        <h2 id="add-review-title">Добавить отзыв</h2>
+        <form class="contact-popup__form" method="post" data-inner-form>
+          <div class="contact-popup__field">
+            <label for="review-name">Имя</label>
+            <input class="contact-popup__input" id="review-name" name="name" autocomplete="name">
+          </div>
+          <div class="contact-popup__field">
+            <label for="review-email">Электронная почта <span aria-hidden="true">*</span></label>
+            <input class="contact-popup__input" id="review-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <fieldset class="review-rating">
+            <legend>Ваша оценка <span aria-hidden="true">*</span></legend>
+            <div class="review-stars review-stars--select">
+              <label><input type="radio" name="rating" value="1" aria-label="1 из 5" required><span class="review-star" aria-hidden="true"></span></label>
+              <label><input type="radio" name="rating" value="2" aria-label="2 из 5" required><span class="review-star" aria-hidden="true"></span></label>
+              <label><input type="radio" name="rating" value="3" aria-label="3 из 5" required><span class="review-star" aria-hidden="true"></span></label>
+              <label><input type="radio" name="rating" value="4" aria-label="4 из 5" required><span class="review-star" aria-hidden="true"></span></label>
+              <label><input type="radio" name="rating" value="5" aria-label="5 из 5" required><span class="review-star" aria-hidden="true"></span></label>
+            </div>
+          </fieldset>
+          <div class="contact-popup__field">
+            <label for="review-text">Текст отзыва <span aria-hidden="true">*</span></label>
+            <textarea class="contact-popup__input inner-form__textarea" id="review-text" name="review" rows="4" required></textarea>
+          </div>
+          <include src="src/html/inner/_consent.html"></include>
+          <p class="contact-popup__request-error" role="status" data-inner-form-status hidden></p>
+          <button class="contact-popup__submit" type="submit">Отправить отзыв</button>
+        </form>
+      </section>
+    </div>
+  </block>
+  <block name="scripts">
+    <script type="module" src="/src/js/pages/review-pagination.js"></script>
+    <script type="module" src="/src/js/pages/inner-form.js"></script>
+  </block>
+</extends>

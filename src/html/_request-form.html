@@ -24,6 +24,11 @@
         </div>
       </if>
       <else>
+        <div class="contact-popup__estimate" data-measure-estimate hidden>
+          <span>Предварительная стоимость установки</span>
+          <strong data-measure-estimate-label></strong>
+          <input type="hidden" name="data[new][installation_total]" data-measure-estimate-value disabled>
+        </div>
         <div class="contact-popup__field">
           <label for="{{ id }}-time">Удобное время</label>
           <input id="{{ id }}-time" class="contact-popup__input" type="text" name="data[new][time]" placeholder="Например, после 18:00">

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <include src="src/html/_head.html" locals='{"title":"{{ title }} — РФ Двери"}'></include>
+  <body>
+    <div class="wrapper">
+      <include src="src/html/_header.html"></include>
+      <main class="page inner-page" id="main-content">
+        <div class="inner-page__container">
+          <nav class="inner-breadcrumbs" aria-label="Хлебные крошки">
+            <ol>
+              <li><a href="/pages/home.html">Главная</a></li>
+              <block name="breadcrumbs"></block>
+              <li aria-current="page">{{ title }}</li>
+            </ol>
+          </nav>
+          <block name="content"></block>
+        </div>
+      </main>
+      <include src="src/html/_footer.html"></include>
+      <include src="src/html/_mobile-nav.html"></include>
+    </div>
+    <include src="src/html/_city-popup.html"></include>
+    <include src="src/html/_contact-popup.html"></include>
+    <include src="src/html/_measure-popup.html"></include>
+    <include src="src/html/_js.html"></include>
+    <block name="scripts"></block>
+  </body>
+</html>

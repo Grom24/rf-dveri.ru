@@ -1,0 +1,49 @@
+<extends src="src/html/inner/_layout.html" locals='{"title":"Новости"}'>
+  <block name="content">
+    <header class="inner-intro">
+      <h1>Новости</h1>
+      <p class="inner-intro__copy">Новые модели дверей и объявления магазина.</p>
+    </header>
+
+    <div class="news-layout">
+      <section aria-labelledby="news-latest">
+        <h2 id="news-latest" class="inner-section-title">Последние новости</h2>
+        <div class="media-grid media-grid--news">
+          <a class="inner-story inner-story--media" href="https://www.rf-dveri.ru/about/novosti/novinka-vhodnye-dveri-s-termorazryvom/">
+            <img src="/img/home/news-01.png" width="160" height="125" alt="" loading="lazy">
+            <div class="inner-story__body">
+              <time class="inner-story__meta" datetime="2026-01-08">8 января 2026</time>
+              <h3>Входные двери с терморазрывом</h3>
+              <p>Подборка новых входных моделей для загородных домов.</p>
+            </div>
+          </a>
+          <a class="inner-story inner-story--media" href="https://www.rf-dveri.ru/about/novosti/novaya-model-skrytoj-dveri-invisible/">
+            <img src="/img/home/news-02.png" width="160" height="217" alt="" loading="lazy">
+            <div class="inner-story__body">
+              <time class="inner-story__meta" datetime="2024-09-19">19 сентября 2024</time>
+              <h3>Новая скрытая дверь Invisible</h3>
+              <p>В серии появилась модель с чёрной алюминиевой кромкой.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="news-archive">
+        <h2 id="news-archive" class="inner-section-title">Архив</h2>
+        <div class="news-archive">
+          <a href="https://www.rf-dveri.ru/about/novosti/novaya-seriya-onyx/">
+            <time datetime="2024-08-21">21 августа 2024</time>
+            <h3>Серия межкомнатных дверей Onyx</h3>
+          </a>
+          <a href="https://www.rf-dveri.ru/about/novosti/novaya-seriya-matriks/"><time class="inner-story__meta" datetime="2020-12-28">28 декабря 2020</time><h3>Серия дверей «Матрикс»</h3></a>
+          <a href="https://www.rf-dveri.ru/about/novosti/s-nastupayuwim-novym-godom-2021/"><time class="inner-story__meta" datetime="2020-12-28">28 декабря 2020</time><h3>Поздравление с Новым годом</h3></a>
+          <a href="https://www.rf-dveri.ru/about/novosti/prohodit-inventarizaciya/"><time class="inner-story__meta" datetime="2020-06-27">27 июня 2020</time><h3>Инвентаризация</h3></a>
+          <a href="https://www.rf-dveri.ru/about/novosti/my-otkrylis/"><time class="inner-story__meta" datetime="2020-06-01">1 июня 2020</time><h3>Возобновление работы магазинов</h3></a>
+          <a href="https://www.rf-dveri.ru/about/novosti/borba-s-korona-virusom/"><time class="inner-story__meta" datetime="2020-03-27">27 марта 2020</time><h3>Переход на удалённую работу</h3></a>
+          <a href="https://www.rf-dveri.ru/about/novosti/s-23-fevralya/"><time class="inner-story__meta" datetime="2020-02-18">18 февраля 2020</time><h3>Поздравление с 23 февраля</h3></a>
+          <a href="https://www.rf-dveri.ru/about/novosti/s-novym-godom-2020/"><time class="inner-story__meta" datetime="2019-12-27">27 декабря 2019</time><h3>Поздравление с 2020 годом</h3></a>
+        </div>
+      </section>
+    </div>
+  </block>
+</extends>
