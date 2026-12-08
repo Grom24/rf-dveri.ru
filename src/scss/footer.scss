@@ -317,12 +317,6 @@ $bpMobile: toEm(variables.$mobile);
       gap: toRem(11);
     }
 
-    &__social {
-      width: toRem(44);
-      height: toRem(44);
-      border-radius: toRem(10);
-    }
-
     &__social-name { display: none; }
 
     &__bottom {
