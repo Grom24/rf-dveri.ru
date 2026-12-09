@@ -1,4 +1,5 @@
 import {bodyLockStatus} from '../files/functions.js';
+import {clearShopError, showShopError} from '../files/shop-popup.js';
 
 function fillProductPopup(popup, product) {
   popup.querySelector('[data-product-name]').textContent = product.name;
@@ -59,20 +60,25 @@ function initProductPreview() {
   page.addEventListener('click', (event) => {
     if (!bodyLockStatus) return;
     const button = event.target.closest('.product-card__cart, .product-card__fav');
-    const card = button?.closest('.product-card');
+    if (!button) return;
+    delete button.dataset.popup;
+    const favorite = button.matches('.product-card__fav');
+    const card = button.closest('.product-card');
     const title = card?.querySelector('.product-card__name');
-    if (!title) return;
-
-    const name = title.textContent.trim();
+    const name = title?.textContent.trim();
+    if (!name) {
+      showShopError(favorite ? 'favorites' : 'cart');
+      return;
+    }
     const href = title.getAttribute('href');
     const key = card.dataset.productId || (href && href !== '#' ? href : name);
     const image = card.querySelector('.product-card__image.is-active, .product-card__image:only-child');
     const product = {name, image: image?.currentSrc || image?.getAttribute('src')};
 
-    if (button.matches('.product-card__fav')) {
+    if (favorite) {
+      clearShopError();
       if (favorites.delete(key)) {
         button.setAttribute('aria-pressed', 'false');
-        delete button.dataset.popup;
       } else {
         favorites.add(key);
         button.setAttribute('aria-pressed', 'true');
@@ -85,7 +91,11 @@ function initProductPreview() {
 
     const priceText = card.querySelector('.product-card__price')?.textContent;
     const price = Number.parseFloat(priceText?.replace(/[^\d,.]/g, '').replace(',', '.'));
-    if (!Number.isFinite(price)) return;
+    if (!Number.isFinite(price) || price < 0) {
+      showShopError('cart');
+      return;
+    }
+    clearShopError();
     activeCartItem = cart.get(key) ?? {...product, price, amount: 0};
     activeCartItem.amount += 1;
     cart.set(key, activeCartItem);

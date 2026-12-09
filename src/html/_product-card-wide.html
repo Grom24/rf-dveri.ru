@@ -1,8 +1,8 @@
 <article class="product-card product-card--new product-card--wide">
   <div class="product-card__media">
-    <div class="product-card__gallery">
+    <a class="product-card__gallery" href="{{ href }}">
       <img class="product-card__image is-active" src="{{ img }}" alt="{{ name }}" width="179" height="192" loading="lazy">
-    </div>
+    </a>
     <if condition="chip">
       <span class="product-card__chip {{ chipClass }}">{{ chip }}</span>
     </if>

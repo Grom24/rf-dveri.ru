@@ -18,7 +18,7 @@ function initCardGalleries() {
       current = index;
     };
 
-    // Слушаем карточку: поверх галереи лежит ссылка на весь блок
+    // Переключаем фотографию, пока указатель находится над галереей.
     card.addEventListener('mousemove', (e) => {
       const rect = gallery.getBoundingClientRect();
       if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) return;

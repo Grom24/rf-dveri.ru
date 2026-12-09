@@ -407,6 +407,11 @@ $bpMobile: mixins.toEm(variables.$mobile);
     justify-content: center;
     align-items: center;
     @include mixins.av("height", 192, 174);
+
+    &:focus-visible {
+      outline: mixins.toRem(2) solid var(--brand-dark-color);
+      outline-offset: mixins.toRem(2);
+    }
   }
 
   &__image {
@@ -707,6 +712,7 @@ $bpDesktop: mixins.toEm(variables.$mobile + 0.02);
     position: absolute;
     top: 0;
     left: 0;
+    pointer-events: none;
     padding: mixins.toRem(2) mixins.toRem(6);
     border-radius: mixins.toRem(4);
     background-color: var(--offer-color);
@@ -842,15 +848,39 @@ $bpDesktop: mixins.toEm(variables.$mobile + 0.02);
   }
 
   &__row {
-    // У уничтоженного Splide своё правило .splide.is-initialized:not(.is-active) .splide__list { display: block } —
-    // перебиваем его специфичностью
+    @media (max-width: mixins.toEm(767.98)) {
+      &.splide:not(.is-initialized) {
+        --slides-per-view: 2;
+        --slide-gap: #{mixins.toRem(12)};
+
+        .splide__list { gap: var(--slide-gap); }
+        .splide__slide {
+          width: calc((100% - (var(--slides-per-view) - 1) * var(--slide-gap)) / var(--slides-per-view));
+        }
+      }
+    }
+
+    @media (max-width: mixins.toEm(519.98)) {
+      &.splide:not(.is-initialized):has(.splide__slide:nth-child(3)) {
+        padding-bottom: mixins.toRem(16);
+      }
+    }
+
+    @media (min-width: mixins.toEm(520)) and (max-width: mixins.toEm(767.98)) {
+      &.splide:not(.is-initialized) { --slides-per-view: 3; }
+
+      &.splide:not(.is-initialized):has(.splide__slide:nth-child(4)) {
+        padding-bottom: mixins.toRem(16);
+      }
+    }
+
     @media (min-width: $bpDesktop) {
       // Оставляем место для теней крайних карточек
       .splide__track {
         overflow: visible;
       }
 
-      .product-rows &.splide:not(.is-active) .splide__list {
+      .product-rows &.splide .splide__track > .splide__list {
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
         @include mixins.av("gap", 20, 12);

@@ -19,7 +19,7 @@ $collapse: 0.3s;
   padding-top: var(--headerHeight, #{toRem(200)});
 
   @media (max-width: $bpHeader) {
-    padding-top: var(--headerHeight, #{toRem(124)});
+    padding-top: var(--headerHeight, #{toRem(116)});
   }
 }
 

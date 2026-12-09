@@ -72,10 +72,7 @@ export default defineConfig({
 
           return 'assets/'+assetInfo.name;
         },
-        chunkFileNames: (chunkInfo) => {
-          console.log(chunkInfo);
-          return "assets/[name].js"
-        }
+        chunkFileNames: "assets/[name].js"
       }
     }
   },

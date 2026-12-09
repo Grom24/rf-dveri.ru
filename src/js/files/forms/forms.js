@@ -435,7 +435,6 @@ export let formValidate = {
     const month = Number(match[2]);
     const yearRaw = match[3];
     const year = yearRaw.length === 2 ? 2000 + Number(yearRaw) : Number(yearRaw);
-    console.log(year);
 
     if (!Number.isInteger(day) || !Number.isInteger(month) || !Number.isInteger(year)) return true;
     if (month < 1 || month > 12) return true;

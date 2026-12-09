@@ -195,6 +195,8 @@ function initSliders() {
   initNewsSlider();
 }
 
-window.addEventListener("load", function (e) {
-	initSliders();
-});
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSliders, {once: true});
+} else {
+  initSliders();
+}

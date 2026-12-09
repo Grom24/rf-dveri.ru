@@ -1,5 +1,41 @@
 @use "base/mixins" as *;
 
+.shop-error {
+  position: fixed;
+  z-index: 160;
+  inset-inline-end: toRem(16);
+  bottom: toRem(20);
+  width: min(#{toRem(370)}, calc(100% - #{toRem(32)}));
+  font-size: toRem(14);
+  line-height: 1.45;
+  color: #8d2920;
+
+  @media (max-width: toEm(767.98)) {
+    bottom: calc(#{toRem(76)} + env(safe-area-inset-bottom));
+  }
+
+  &:has(.shop-error__message:not(:empty)) {
+    padding: toRem(12) toRem(48) toRem(12) toRem(14);
+    border: toRem(1) solid #d9a39c;
+    border-radius: toRem(8);
+    background: #fff6f4;
+  }
+
+  &__close {
+    position: absolute;
+    inset: toRem(2) toRem(2) auto auto;
+    width: toRem(42);
+    height: toRem(42);
+    font-size: toRem(22);
+    color: inherit;
+
+    &:focus-visible {
+      outline: toRem(2) solid currentColor;
+      outline-offset: toRem(-4);
+    }
+  }
+}
+
 .product-popup {
   transition: none;
 

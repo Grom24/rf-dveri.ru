@@ -500,7 +500,6 @@ export function showMore() {
 			const rowGap = parseFloat(contentStyle.rowGap) || 0;
 			if (showMoreType === 'items') {
 				let showMoreTypeValue = getShowMoreTypeValueItems(showMoreContent);
-        console.log(showMoreTypeValue);
 
 				const showMoreItems = showMoreContent.children;
 				for (let index = 1; index < showMoreItems.length; index++) {
