@@ -1,5 +1,5 @@
 import {bodyLockStatus} from '../files/functions.js';
-import {clearShopError, showShopError} from '../files/shop-popup.js';
+import {clearError} from '../files/shop-popup.js';
 
 function fillProductPopup(popup, product) {
   popup.querySelector('[data-product-name]').textContent = product.name;
@@ -38,6 +38,8 @@ function initProductPreview() {
   const decrease = cartPopup.querySelector('[data-cart-quantity="-1"]');
   const selection = cartPopup.querySelector('details');
   const cartItems = selection.querySelector('[data-product-items]');
+  const cartError = 'Не удалось добавить товар в корзину. Попробуйте ещё раз.';
+  const favoriteError = 'Не удалось изменить избранное. Попробуйте ещё раз.';
   let activeCartItem;
 
   function updateCart(syncInput = true) {
@@ -67,7 +69,7 @@ function initProductPreview() {
     const title = card?.querySelector('.product-card__name');
     const name = title?.textContent.trim();
     if (!name) {
-      showShopError(favorite ? 'favorites' : 'cart');
+      window.showError(favorite ? favoriteError : cartError);
       return;
     }
     const href = title.getAttribute('href');
@@ -76,7 +78,7 @@ function initProductPreview() {
     const product = {name, image: image?.currentSrc || image?.getAttribute('src')};
 
     if (favorite) {
-      clearShopError();
+      clearError();
       if (favorites.delete(key)) {
         button.setAttribute('aria-pressed', 'false');
       } else {
@@ -92,10 +94,10 @@ function initProductPreview() {
     const priceText = card.querySelector('.product-card__price')?.textContent;
     const price = Number.parseFloat(priceText?.replace(/[^\d,.]/g, '').replace(',', '.'));
     if (!Number.isFinite(price) || price < 0) {
-      showShopError('cart');
+      window.showError(cartError);
       return;
     }
-    clearShopError();
+    clearError();
     activeCartItem = cart.get(key) ?? {...product, price, amount: 0};
     activeCartItem.amount += 1;
     cart.set(key, activeCartItem);

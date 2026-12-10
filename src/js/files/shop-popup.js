@@ -19,24 +19,25 @@ document.body.append(notice);
 let previousFocus;
 
 close.addEventListener('click', () => {
-  clearShopError();
+  clearError();
   if (previousFocus?.isConnected) previousFocus.focus();
 });
 
-export function showShopError(action) {
+function showError(text) {
   previousFocus = document.activeElement;
-  message.textContent = errorMessages[action] ?? 'Не удалось выполнить действие. Попробуйте ещё раз.';
+  message.textContent = text;
   close.hidden = false;
 }
 
-export function clearShopError() {
+export function clearError() {
   message.textContent = '';
   close.hidden = true;
 }
 
 function watchShopRequest(request, action) {
   request.timeout ||= 15000;
-  const fail = () => showShopError(action);
+  const text = errorMessages[action] ?? 'Не удалось выполнить действие. Попробуйте ещё раз.';
+  const fail = () => showError(text);
   request.addEventListener('error', fail, {once: true});
   request.addEventListener('timeout', fail, {once: true});
   request.addEventListener('load', () => {
@@ -65,4 +66,4 @@ function showPopup(popup, html) {
 }
 
 // library.js вызывает эти функции из обычного скрипта.
-Object.assign(window, {loadingInit, loadingEnd, showPopup, showShopError, watchShopRequest});
+Object.assign(window, {loadingInit, loadingEnd, showPopup, showError, watchShopRequest});
