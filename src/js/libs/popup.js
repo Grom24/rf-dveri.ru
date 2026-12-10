@@ -295,13 +295,19 @@ class Popup {
           this.targetOpen.element.querySelector(`[${this.options.youtubePlaceAttribute}]`).innerHTML = '';
       }
   
-      this.previousOpen.element.classList.add('_close');
+      const popupEl = this.previousOpen.element;
+      popupEl.classList.add('_close');
 
       setTimeout(() => {
-        this.previousOpen.element.classList.remove('_close');
-        this.previousOpen.element.classList.remove(this.options.classes.popupActive);
-        // aria-hidden
-        this.previousOpen.element.setAttribute('aria-hidden', 'true');
+        if (!this._reopen && this.lastFocusEl?.isConnected && !popupEl.contains(this.lastFocusEl)) {
+          this.lastFocusEl.focus({preventScroll: true});
+        }
+        if (popupEl.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+        popupEl.classList.remove('_close');
+        popupEl.classList.remove(this.options.classes.popupActive);
+        popupEl.setAttribute('aria-hidden', 'true');
         if (!this._reopen) {
           document.documentElement.classList.remove(this.options.classes.bodyActive);
           !this.bodyLock ? bodyUnlock(this._lockDelay(this.previousOpen.element)) : null;
@@ -322,10 +328,6 @@ class Popup {
             popup: this
           }
         }));
-    
-        setTimeout(() => {
-          this._focusTrap();
-        }, 50);
     
         this.popupLogging(`Закрыл попап`);
         resolve(`Закрыл попап`)
@@ -391,11 +393,8 @@ class Popup {
 		}
 	}
 	_focusTrap() {
-		const focusable = this.previousOpen.element.querySelectorAll(this._focusEl);
-		if (!this.isOpen && this.lastFocusEl) {
-			this.lastFocusEl.focus();
-		} else {
-			focusable[0].focus();
+		if (this.isOpen) {
+			this.previousOpen.element.querySelector(this._focusEl)?.focus();
 		}
 	}
 	// Функция вывода в консоль
