@@ -9,6 +9,7 @@
 import { isMobile, FLS } from "./functions.js";
 // Подключение списка активных модулей
 import { mhzModules } from "./modules.js";
+import { getRutubeEmbedUrl } from './rutube.js';
 
 // Подключение базового набора функционала
 import lightGallery from 'lightgallery';
@@ -40,9 +41,6 @@ import '../../scss/libs/gallery/lightgallery-white.scss';
 // Все стили
 // import '@scss/libs/gallery/lightgallery-bundle.scss';
 
-// Ссылка Rutube: video/ID/, shorts/ID/ или play/embed/ID/, ID — в группе 1
-const RUTUBE_LINK = /^https?:\/\/(?:www\.)?rutube\.ru\/(?:video|shorts|play\/embed)\/([\w-]+)\/?(\?.*)?$/i;
-
 /**
  * Переводит ссылки Rutube в элементах галереи в embed-адрес и включает для них режим iframe:
  * плагин видео lightGallery Rutube не знает и без этого бесконечно «грузит» ссылку как картинку
@@ -50,10 +48,10 @@ const RUTUBE_LINK = /^https?:\/\/(?:www\.)?rutube\.ru\/(?:video|shorts|play\/emb
  */
 function prepareRutubeItems(gallery) {
 	gallery.querySelectorAll('[data-src*="rutube.ru"]').forEach((item) => {
-		const match = item.dataset.src.match(RUTUBE_LINK);
-		if (!match) return;
+		const embed = getRutubeEmbedUrl(item.dataset.src);
+		if (!embed) return;
 		// Параметры ссылки (например, ?p= у закрытых видео) сохраняем
-		item.dataset.src = `https://rutube.ru/play/embed/${match[1]}/${match[2] ?? ''}`;
+		item.dataset.src = embed.href;
 		item.dataset.iframe = 'true';
 	});
 }

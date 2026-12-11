@@ -87,6 +87,11 @@ npm run preview
 
 - Попап корзины использует `input[data-cart-amount]` для целого количества от 1. В демо ввод, кнопки количества, сумма и общий счётчик используют одно значение. При интеграции применяйте изменения к позиции корзины в CMS. Ссылка «Оформить» ведёт на `/emarket/purchasing_one_step/`.
 
+### Наше ТВ
+
+- Для `src/html/_tv-card.html` передайте локальный постер `img`, его `width` и `height`, заголовок и ссылку `video` с RUTUBE. Поддерживаются `/video/`, `/shorts/` и `/play/embed/`. При пустой ссылке карточка отображает постер и текст.
+- Один раз подключите `src/html/_tv-player.html` и общий `app.js`. Плеер создаётся по клику на постер или заголовок и удаляется при закрытии. При отключённом JavaScript ссылки открывают RUTUBE.
+
 ### Выбор города
 
 - В боевом шаблоне триггер `.ShowInfoAboutCities` открывает Fancybox через прежний скрипт. Поместите разметку `src/html/_city-picker-content.html` в ответ `AjaxInfoAboutCities.xsl` и сохраните существующий скрипт автодополнения и валидации из XSL. Разметка сохраняет его точки подключения `#ModalForm_SelectionCity`, `#city[name=city]` и `.UserCityError`. На странице нужны прежние jQuery, Fancybox и элементы загрузки `.Container` и `.CommonWindowOverlay`.

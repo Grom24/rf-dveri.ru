@@ -101,7 +101,6 @@ function initTvSlider() {
   if (!slider) return;
 
   new Splide(slider, {
-    // Без клонов (не loop), чтобы lightGallery не видел дубли видео
     type: 'slide',
     perPage: 3,
     gap: '0.9375rem',

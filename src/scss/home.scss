@@ -503,6 +503,27 @@ $bpMobile: toEm(variables.$mobile);
   &__slider {
     .splide__track { padding-block: toRem(6); }
     .slider-pagination { margin-top: toRem(8); }
+
+    &:not(.is-initialized) {
+      --tv-columns: 3;
+      --tv-gap: #{toRem(15)};
+      visibility: visible;
+
+      .splide__track { overflow-x: auto; }
+      .splide__list { gap: var(--tv-gap); }
+      .splide__slide {
+        width: calc((100% - (var(--tv-columns) - 1) * var(--tv-gap)) / var(--tv-columns));
+      }
+
+      @media (max-width: toEm(767.98)) {
+        --tv-columns: 2;
+        --tv-gap: #{toRem(12)};
+      }
+
+      @media (max-width: toEm(519.98)) {
+        --tv-columns: 1;
+      }
+    }
   }
 }
 
@@ -580,6 +601,13 @@ $bpMobile: toEm(variables.$mobile);
     font-weight: 600;
     line-height: toRem(24);
 
+    a:hover { color: var(--brand-dark-color); }
+
+    a:focus-visible {
+      outline: toRem(2) solid var(--brand-dark-color);
+      outline-offset: toRem(2);
+    }
+
     @media (max-width: $bpMobile) {
       font-size: toRem(14);
       line-height: toRem(20);
@@ -590,6 +618,32 @@ $bpMobile: toEm(variables.$mobile);
     color: var(--text-secondary-color);
     font-size: toRem(12);
     line-height: toRem(16);
+  }
+}
+
+.tv-player {
+  .popup__content {
+    max-width: min(#{toRem(880)}, max(#{toRem(300)}, calc((100dvh - #{toRem(156)}) * 16 / 9)));
+  }
+
+  .popup__body {
+    display: grid;
+    gap: toRem(12);
+  }
+
+  &__screen {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    overflow: hidden;
+    border-radius: toRem(6);
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 }
 

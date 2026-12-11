@@ -98,6 +98,7 @@ mhzFunctions.showMore();
 Сниппет (HTML): pl, pop
 */
 import './libs/popup.js'
+import './files/tv-player.js'
 import './files/shop-popup.js'
 import './files/cookie-banner.js'
 import './files/city-picker.js'

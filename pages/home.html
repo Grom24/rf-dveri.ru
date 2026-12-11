@@ -196,12 +196,13 @@
             <div class="tv__head section-head">
               <h2 class="section-title" id="tv-title">Наш TV</h2>
             </div>
-            <div class="tv__slider splide" aria-label="Наш TV" data-gallery="items">
+            <div class="tv__slider splide" aria-label="Наш TV">
               <div class="splide__track">
                 <ul class="splide__list">
-                  <li class="splide__slide"><include src="src/html/_tv-card.html" locals='{"title":"Как выбрать межкомнатную дверь: 5 ошибок при замере проёма","img":"/img/home/news-01.png","width":160,"height":125,"date":"2025-10-12","dateText":"12 октября 2025","duration":"6 мин","video":""}'></include></li>
-                  <li class="splide__slide"><include src="src/html/_tv-card.html" locals='{"title":"Как устанавливают межкомнатную дверь: этапы монтажа","img":"/img/home/news-02.png","width":160,"height":217,"date":"2025-11-03","dateText":"3 ноября 2025","duration":"8 мин","video":""}'></include></li>
-                  <li class="splide__slide"><include src="src/html/_tv-card.html" locals='{"title":"Входная дверь в квартиру: на что смотреть при выборе","img":"/img/home/tv-entrance.png","width":232,"height":233,"date":"2025-11-20","dateText":"20 ноября 2025","duration":"7 мин","video":""}'></include></li>
+                  <!-- Один деморолик до подключения записей из CMS. -->
+                  <li class="splide__slide"><include src="src/html/_tv-card.html" locals='{"title":"Как выбрать межкомнатную дверь: 5 ошибок при замере проёма","img":"/img/home/news-01.png","width":160,"height":125,"date":"2025-10-12","dateText":"12 октября 2025","duration":"Деморолик","video":"https://rutube.ru/video/14272bac5cefb58e9000270dd93d66a9/"}'></include></li>
+                  <li class="splide__slide"><include src="src/html/_tv-card.html" locals='{"title":"Как устанавливают межкомнатную дверь: этапы монтажа","img":"/img/home/news-02.png","width":160,"height":217,"date":"2025-11-03","dateText":"3 ноября 2025","duration":"Деморолик","video":"https://rutube.ru/video/14272bac5cefb58e9000270dd93d66a9/"}'></include></li>
+                  <li class="splide__slide"><include src="src/html/_tv-card.html" locals='{"title":"Входная дверь в квартиру: на что смотреть при выборе","img":"/img/home/tv-entrance.png","width":232,"height":233,"date":"2025-11-20","dateText":"20 ноября 2025","duration":"Деморолик","video":"https://rutube.ru/video/14272bac5cefb58e9000270dd93d66a9/"}'></include></li>
                 </ul>
               </div>
             </div>
@@ -604,6 +605,7 @@
     <include src="src/html/_measure-popup.html"></include>
     <include src="src/html/_city-popup.html"></include>
     <include src="src/html/_product-popups.html"></include>
+    <include src="src/html/_tv-player.html"></include>
     <include src="src/html/_js.html"></include>
     <script type="module" src="/src/js/pages/home-preview.js"></script>
 	</body>
